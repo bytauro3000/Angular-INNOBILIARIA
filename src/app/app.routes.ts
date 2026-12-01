@@ -1,136 +1,37 @@
 import { Routes } from '@angular/router';
-import { LoginLayoutComponent } from './auth/login/login-layout.component';
-import { LandingComponent } from './components/landing/landing.component';
-import { LandingMerruicComponent } from './components/landing-merruic/landing-merruic';
-import { HomeComponent } from './components/home/home';
 import { authGuard } from './auth/auth.guard';
 import { roleGuard } from './auth/role.guard';
 import { portalGuard } from './auth/portal.guard';
 
-// Portal del cliente (solo lectura, login con Google)
-import { PortalLoginComponent } from './components/portal-login/portal-login.component';
-import { PortalMenuComponent } from './components/portal-menu/portal-menu.component';
-import { PortalResumenComponent } from './components/portal-resumen/portal-resumen.component';
-import { PortalLetrasComponent } from './components/portal-letras/portal-letras.component';
-import { PortalDatosComponent } from './components/portal-datos/portal-datos.component';
-
-// Importacion de Mensajeria
-import { MensajeriaComponent } from './components/mensajeria/mensajeria.component';
-
-// Importa los componentes de menú
-import { SecretariaMenuComponent } from './components/menu-secretaria/secretaria-menu.component';
-import { SoporteMenuComponent } from './components/menu-soporte/soporte-menu.component';
-import { AdminMenuComponent } from './components/menu-admin/admin-menu.component';
-import { VendedorMenuComponent } from './components/menu-vendedor/vendedor-menu.component';
-import { VendedorPanelLotesComponent } from './components/vendedor-panel-lotes/vendedor-panel-lotes.component';
-
-// Importa los dashboards para los menús
-import { SecretariaDashboard } from './components/secretaria-dashboard/secretaria-dashboard';
-
-// ── Admin: subrutas ──────────────────────────────────────────────────────────
-import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
-import { AdminGestionUsuariosComponent } from './components/admin-gestion-usuarios/admin-gestion-usuarios.component';
-import { AdminAnulacionesLetrasComponent } from './components/admin-anulaciones-letras/admin-anulaciones-letras.component';
-import { AdminAnulacionesMorasComponent } from './components/admin-anulaciones-moras/admin-anulaciones-moras.component';
-import { AdminAnulacionesInicialesComponent } from './components/admin-anulaciones-iniciales/admin-anulaciones-iniciales.component';
-import { AdminAnulacionesInscripcionesComponent } from './components/admin-anulaciones-inscripciones/admin-anulaciones-inscripciones.component';
-import { AdminSesionesComponent } from './components/admin-sesiones/admin-sesiones.component';
-
-// Clientes
-import { ClientesComponent } from './components/cliente-listar/cliente-listar.component';
-import { ClienteInsertarComponent } from './components/cliente-insertar/cliente-insertar.component';
-import { ClienteEditarComponent } from './components/cliente-editar/cliente-editar.component';
-import { ClienteVer } from './components/cliente-ver/cliente-ver';
-
-// Contratos
-import { ContratoListarComponent } from './components/contrato-listar/contrato-listar.component';
-import { ContratoInsertarComponent } from './components/contrato-insertar/contrato-insertar.component';
-import { ContratoEditarComponent } from './components/contrato-editar/contrato-editar.component';
-
-// Pago Letras
-import { PagoletraListarComponent } from './components/pagoletra-listar/pagoletra-listar.component';
-import { PagoletraInsertarComponent } from './components/pagoletra-insertar/pagoletra-insertar.component';
-
-// Lista de Contratos
-import { ListaContratosComponent } from './components/lista-contratos/lista-contratos.component';
-
-// Separaciones
-import { SeparacionComponent } from './components/separacion-crud/separacion-crud.component';
-import { SeparacionInsertEdit } from './components/separacion-insert-edit/separacion-insert-edit';
-
-// Servicios Básicos
-import { LecturaPlanillaComponent } from './components/lectura-plantilla/lectura-plantilla.component';
-import { RecibosListarComponent } from './components/recibos-listar/recibos-listar.component';
-import { InscripcionListarComponent } from './components/inscripcion-listar/inscripcion-lista-component';
-import { PagoInscripcionListarComponent } from './components/pago-inscripcion-listar/pago-inscripcion-listar.components';
-
-// Otros componentes
-import { ParceleroListarComponent } from './components/parcelero-listar/parcelero-listar.component';
-import { VendedorListarComponent } from './components/vendedor-listar/vendedor-listar.component';
-import { LotesVendidosComponent } from './components/lotes-vendidos/lotes-vendidos';
-import { ProgramaListarComponent } from './components/programa-listar/programa-listar.componente';
-import { LoteLitarComponent } from './components/lote-listar/lote-listar.component';
-import { ReporteLotesComponent } from './components/reporte-lote/reporte-lote';
-
-// Dashboard y Letras
-import { LetracambioListarComponent } from './components/letracambio-listar/letracambios-listar.component';
-
-// Gestion de Empresa (Soporte)
-import { GestionEmpresaComponent } from './components/gestion-empresa/gestion-empresa.component';
-import { LetracambioInsertarComponent } from './components/letracambio-insertar/letracambio-insertar.component';
-
-// Reporte Mora
-import { ReporteMoraComponent } from './components/reporte-mora/reporte-mora.component';
-
-// Letras Vencidas
-import { LetrasVencidasComponent } from './components/letras-vencidas/letras-vencidas.component';
-
-// Cuentas por Cobrar
-import { CuentasPorCobrarComponent } from './components/cuentas-por-cobrar/cuentas-por-cobrar.component';
-
-// Comisiones de Vendedores
-import { ComisionesComponent } from './components/comisiones/comisiones.component';
-import { ReporteComisionesComponent } from './components/reporte-comisiones/reporte-comisiones.component';
-import { ReportePagosVendedoresComponent } from './components/reporte-pagos-vendedores/reporte-pagos-vendedores.component';
-
-// Reporte Ingresos
-import { ReporteIngresosComponent } from './components/reporteingresos/reporteingresos.component';
-import { IngresoDetalladoComponent } from './components/ingreso-detallado/ingreso-detallado.component';
-
-// Reporte Egresos
-import { ReporteEgresosComponent } from './components/reporteegresos/reporteegresos.component';
-
-// Reporte Historial de Moras (por contrato)
-import { HistorialMorasPickerComponent } from './components/historial-moras/historial-moras-picker.component';
-import { ReporteCajaComponent } from './components/reporte-caja/reporte-caja.component';
-
-// Agenda
-import { AgendaCalendarioComponent } from './components/agenda-calendario/agenda-calendario.component';
-
-// Seleccion de menu para soporte
-import { SeleccionMenuComponent } from './components/seleccion-menu/seleccion-menu.component';
-
+/**
+ * Rutas con lazy loading (loadComponent).
+ *
+ * Antes se importaban TODOS los componentes de forma estatica, lo que metia
+ * jspdf, tesseract, datatables, charts, etc. en el bundle inicial (main.js
+ * ~4.3 MB). Con loadComponent cada pantalla carga su propio chunk solo cuando
+ * se navega a ella; el dashboard carga mucho mas rapido.
+ */
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'login', component: LoginLayoutComponent },
+  { path: '', loadComponent: () => import('./components/home/home').then(m => m.HomeComponent) },
+  { path: 'login', loadComponent: () => import('./auth/login/login-layout.component').then(m => m.LoginLayoutComponent) },
 
   // ── Portal del Cliente (solo lectura, ROLE_CLIENTE) ────────────────────────
-  { path: 'portal/login', component: PortalLoginComponent },
+  { path: 'portal/login', loadComponent: () => import('./components/portal-login/portal-login.component').then(m => m.PortalLoginComponent) },
   {
     path: 'portal',
-    component: PortalMenuComponent,
+    loadComponent: () => import('./components/portal-menu/portal-menu.component').then(m => m.PortalMenuComponent),
     canActivate: [portalGuard],
     children: [
-      { path: '', component: PortalResumenComponent },
-      { path: 'letras', component: PortalLetrasComponent },
-      { path: 'datos', component: PortalDatosComponent }
+      { path: '', loadComponent: () => import('./components/portal-resumen/portal-resumen.component').then(m => m.PortalResumenComponent) },
+      { path: 'letras', loadComponent: () => import('./components/portal-letras/portal-letras.component').then(m => m.PortalLetrasComponent) },
+      { path: 'datos', loadComponent: () => import('./components/portal-datos/portal-datos.component').then(m => m.PortalDatosComponent) }
     ]
   },
 
   // ── Seleccion de Menu (Soporte) ──────────────────────────────────────────
   {
     path: 'seleccion-menu',
-    component: SeleccionMenuComponent,
+    loadComponent: () => import('./components/seleccion-menu/seleccion-menu.component').then(m => m.SeleccionMenuComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ROLE_SOPORTE'] }
   },
@@ -138,115 +39,115 @@ export const routes: Routes = [
   // ── Secretaria ────────────────────────────────────────────────────────────
   {
     path: 'secretaria-menu',
-    component: SecretariaMenuComponent,
+    loadComponent: () => import('./components/menu-secretaria/secretaria-menu.component').then(m => m.SecretariaMenuComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ROLE_SECRETARIA', 'ROLE_SOPORTE'] },
     children: [
-      { path: '', component: SecretariaDashboard },
+      { path: '', loadComponent: () => import('./components/secretaria-dashboard/secretaria-dashboard').then(m => m.SecretariaDashboard) },
 
       // Clientes
-      { path: 'clientes', component: ClientesComponent },
-      { path: 'clientes/insertar', component: ClienteInsertarComponent },
-      { path: 'clientes/editar/:id', component: ClienteEditarComponent },
-      { path: 'clientes/ver/:id', component: ClienteVer },
+      { path: 'clientes', loadComponent: () => import('./components/cliente-listar/cliente-listar.component').then(m => m.ClientesComponent) },
+      { path: 'clientes/insertar', loadComponent: () => import('./components/cliente-insertar/cliente-insertar.component').then(m => m.ClienteInsertarComponent) },
+      { path: 'clientes/editar/:id', loadComponent: () => import('./components/cliente-editar/cliente-editar.component').then(m => m.ClienteEditarComponent) },
+      { path: 'clientes/ver/:id', loadComponent: () => import('./components/cliente-ver/cliente-ver').then(m => m.ClienteVer) },
 
       // Letras de Cambio
-      { path: 'letras/listar/:idContrato', component: LetracambioListarComponent },
-      { path: 'letras/insertar/:idContrato', component: LetracambioInsertarComponent },
+      { path: 'letras/listar/:idContrato', loadComponent: () => import('./components/letracambio-listar/letracambios-listar.component').then(m => m.LetracambioListarComponent) },
+      { path: 'letras/insertar/:idContrato', loadComponent: () => import('./components/letracambio-insertar/letracambio-insertar.component').then(m => m.LetracambioInsertarComponent) },
 
       // Separaciones
-      { path: 'separaciones', component: SeparacionComponent },
-      { path: 'separaciones/registrar', component: SeparacionInsertEdit },
-      { path: 'separaciones/editar/:id', component: SeparacionInsertEdit },
+      { path: 'separaciones', loadComponent: () => import('./components/separacion-crud/separacion-crud.component').then(m => m.SeparacionComponent) },
+      { path: 'separaciones/registrar', loadComponent: () => import('./components/separacion-insert-edit/separacion-insert-edit').then(m => m.SeparacionInsertEdit) },
+      { path: 'separaciones/editar/:id', loadComponent: () => import('./components/separacion-insert-edit/separacion-insert-edit').then(m => m.SeparacionInsertEdit) },
 
       // Contratos
-      { path: 'contratos', component: ContratoListarComponent },
-      { path: 'contratos/registrar', component: ContratoInsertarComponent },
-      { path: 'contratos/editar/:id', component: ContratoEditarComponent },
-      { path: 'contratos/reporte-mora', component: ReporteMoraComponent },
-      { path: 'letras-vencidas', component: LetrasVencidasComponent },
-      { path: 'cuentas-por-cobrar', component: CuentasPorCobrarComponent },
-      { path: 'reporte-ingresos', component: ReporteIngresosComponent },
-      { path: 'ingreso-detallado', component: IngresoDetalladoComponent },
-      { path: 'reporte-egresos', component: ReporteEgresosComponent },
-      { path: 'reporte-caja', component: ReporteCajaComponent },
-      { path: 'historial-moras', component: HistorialMorasPickerComponent },
+      { path: 'contratos', loadComponent: () => import('./components/contrato-listar/contrato-listar.component').then(m => m.ContratoListarComponent) },
+      { path: 'contratos/registrar', loadComponent: () => import('./components/contrato-insertar/contrato-insertar.component').then(m => m.ContratoInsertarComponent) },
+      { path: 'contratos/editar/:id', loadComponent: () => import('./components/contrato-editar/contrato-editar.component').then(m => m.ContratoEditarComponent) },
+      { path: 'contratos/reporte-mora', loadComponent: () => import('./components/reporte-mora/reporte-mora.component').then(m => m.ReporteMoraComponent) },
+      { path: 'letras-vencidas', loadComponent: () => import('./components/letras-vencidas/letras-vencidas.component').then(m => m.LetrasVencidasComponent) },
+      { path: 'cuentas-por-cobrar', loadComponent: () => import('./components/cuentas-por-cobrar/cuentas-por-cobrar.component').then(m => m.CuentasPorCobrarComponent) },
+      { path: 'reporte-ingresos', loadComponent: () => import('./components/reporteingresos/reporteingresos.component').then(m => m.ReporteIngresosComponent) },
+      { path: 'ingreso-detallado', loadComponent: () => import('./components/ingreso-detallado/ingreso-detallado.component').then(m => m.IngresoDetalladoComponent) },
+      { path: 'reporte-egresos', loadComponent: () => import('./components/reporteegresos/reporteegresos.component').then(m => m.ReporteEgresosComponent) },
+      { path: 'reporte-caja', loadComponent: () => import('./components/reporte-caja/reporte-caja.component').then(m => m.ReporteCajaComponent) },
+      { path: 'historial-moras', loadComponent: () => import('./components/historial-moras/historial-moras-picker.component').then(m => m.HistorialMorasPickerComponent) },
 
       // Pago Letras
-      { path: 'pagoletras', component: PagoletraListarComponent },
-      { path: 'pagoletras/insertar', component: PagoletraInsertarComponent },
+      { path: 'pagoletras', loadComponent: () => import('./components/pagoletra-listar/pagoletra-listar.component').then(m => m.PagoletraListarComponent) },
+      { path: 'pagoletras/insertar', loadComponent: () => import('./components/pagoletra-insertar/pagoletra-insertar.component').then(m => m.PagoletraInsertarComponent) },
 
       // Lista de Contratos
-      { path: 'contratos/lista-contratos', component: ListaContratosComponent },
+      { path: 'contratos/lista-contratos', loadComponent: () => import('./components/lista-contratos/lista-contratos.component').then(m => m.ListaContratosComponent) },
 
       // Otros
-      { path: 'programas', component: ProgramaListarComponent },
-      { path: 'vendedores', component: VendedorListarComponent },
-      { path: 'vendedores/ventas-por-vendedor', component: LotesVendidosComponent, data: { modo: 'secretaria' } },
-      { path: 'vendedores/comisiones', component: ComisionesComponent },
-      { path: 'vendedores/reporte-comisiones', component: ReporteComisionesComponent },
-      { path: 'vendedores/reporte-pagos', component: ReportePagosVendedoresComponent },
-      { path: 'lotes', component: LoteLitarComponent },
-      { path: 'lotes/reporte', component: ReporteLotesComponent },
-      { path: 'parceleros', component: ParceleroListarComponent },
+      { path: 'programas', loadComponent: () => import('./components/programa-listar/programa-listar.componente').then(m => m.ProgramaListarComponent) },
+      { path: 'vendedores', loadComponent: () => import('./components/vendedor-listar/vendedor-listar.component').then(m => m.VendedorListarComponent) },
+      { path: 'vendedores/ventas-por-vendedor', loadComponent: () => import('./components/lotes-vendidos/lotes-vendidos').then(m => m.LotesVendidosComponent), data: { modo: 'secretaria' } },
+      { path: 'vendedores/comisiones', loadComponent: () => import('./components/comisiones/comisiones.component').then(m => m.ComisionesComponent) },
+      { path: 'vendedores/reporte-comisiones', loadComponent: () => import('./components/reporte-comisiones/reporte-comisiones.component').then(m => m.ReporteComisionesComponent) },
+      { path: 'vendedores/reporte-pagos', loadComponent: () => import('./components/reporte-pagos-vendedores/reporte-pagos-vendedores.component').then(m => m.ReportePagosVendedoresComponent) },
+      { path: 'lotes', loadComponent: () => import('./components/lote-listar/lote-listar.component').then(m => m.LoteLitarComponent) },
+      { path: 'lotes/reporte', loadComponent: () => import('./components/reporte-lote/reporte-lote').then(m => m.ReporteLotesComponent) },
+      { path: 'parceleros', loadComponent: () => import('./components/parcelero-listar/parcelero-listar.component').then(m => m.ParceleroListarComponent) },
 
       // Servicios Básicos
-      { path: 'servicios-basicos/inscripciones',       component: InscripcionListarComponent },
-      { path: 'servicios-basicos/inscripciones/pagos', component: PagoInscripcionListarComponent },
-      { path: 'servicios-basicos',                     component: LecturaPlanillaComponent },
-      { path: 'servicios-basicos/listar',              component: RecibosListarComponent },
+      { path: 'servicios-basicos/inscripciones', loadComponent: () => import('./components/inscripcion-listar/inscripcion-lista-component').then(m => m.InscripcionListarComponent) },
+      { path: 'servicios-basicos/inscripciones/pagos', loadComponent: () => import('./components/pago-inscripcion-listar/pago-inscripcion-listar.components').then(m => m.PagoInscripcionListarComponent) },
+      { path: 'servicios-basicos', loadComponent: () => import('./components/lectura-plantilla/lectura-plantilla.component').then(m => m.LecturaPlanillaComponent) },
+      { path: 'servicios-basicos/listar', loadComponent: () => import('./components/recibos-listar/recibos-listar.component').then(m => m.RecibosListarComponent) },
 
       // Mensajería
-      { path: 'mensajeria', component: MensajeriaComponent },
+      { path: 'mensajeria', loadComponent: () => import('./components/mensajeria/mensajeria.component').then(m => m.MensajeriaComponent) },
 
       // Agenda
-      { path: 'agenda', component: AgendaCalendarioComponent }
+      { path: 'agenda', loadComponent: () => import('./components/agenda-calendario/agenda-calendario.component').then(m => m.AgendaCalendarioComponent) }
     ]
   },
 
   // ── Soporte ───────────────────────────────────────────────────────────────
   {
     path: 'soporte-menu',
-    component: SoporteMenuComponent,
+    loadComponent: () => import('./components/menu-soporte/soporte-menu.component').then(m => m.SoporteMenuComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ROLE_SOPORTE'] },
     children: [
-      { path: '', component: GestionEmpresaComponent }
+      { path: '', loadComponent: () => import('./components/gestion-empresa/gestion-empresa.component').then(m => m.GestionEmpresaComponent) }
     ]
   },
 
   // ── Administrador ─────────────────────────────────────────────────────────
   {
     path: 'admin-menu',
-    component: AdminMenuComponent,
+    loadComponent: () => import('./components/menu-admin/admin-menu.component').then(m => m.AdminMenuComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ROLE_ADMINISTRADOR'] },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard',          component: AdminDashboardComponent },
-      { path: 'gestion-usuarios',   component: AdminGestionUsuariosComponent },
-      { path: 'sesiones',           component: AdminSesionesComponent },
-      { path: 'anulaciones/letras',         component: AdminAnulacionesLetrasComponent },
-      { path: 'anulaciones/moras',          component: AdminAnulacionesMorasComponent },
-      { path: 'anulaciones/iniciales',      component: AdminAnulacionesInicialesComponent },
-      { path: 'anulaciones/inscripciones',  component: AdminAnulacionesInscripcionesComponent },
-      { path: 'mensajeria', component: MensajeriaComponent }
+      { path: 'dashboard', loadComponent: () => import('./components/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent) },
+      { path: 'gestion-usuarios', loadComponent: () => import('./components/admin-gestion-usuarios/admin-gestion-usuarios.component').then(m => m.AdminGestionUsuariosComponent) },
+      { path: 'sesiones', loadComponent: () => import('./components/admin-sesiones/admin-sesiones.component').then(m => m.AdminSesionesComponent) },
+      { path: 'anulaciones/letras', loadComponent: () => import('./components/admin-anulaciones-letras/admin-anulaciones-letras.component').then(m => m.AdminAnulacionesLetrasComponent) },
+      { path: 'anulaciones/moras', loadComponent: () => import('./components/admin-anulaciones-moras/admin-anulaciones-moras.component').then(m => m.AdminAnulacionesMorasComponent) },
+      { path: 'anulaciones/iniciales', loadComponent: () => import('./components/admin-anulaciones-iniciales/admin-anulaciones-iniciales.component').then(m => m.AdminAnulacionesInicialesComponent) },
+      { path: 'anulaciones/inscripciones', loadComponent: () => import('./components/admin-anulaciones-inscripciones/admin-anulaciones-inscripciones.component').then(m => m.AdminAnulacionesInscripcionesComponent) },
+      { path: 'mensajeria', loadComponent: () => import('./components/mensajeria/mensajeria.component').then(m => m.MensajeriaComponent) }
     ]
   },
 
   // ── Vendedor ──────────────────────────────────────────────────────────────
   {
     path: 'vendedor-menu',
-    component: VendedorMenuComponent,
+    loadComponent: () => import('./components/menu-vendedor/vendedor-menu.component').then(m => m.VendedorMenuComponent),
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ROLE_VENDEDOR'] },
     children: [
-      { path: '', component: VendedorPanelLotesComponent },
-      { path: 'mensajeria', component: MensajeriaComponent },
-      { path: 'separaciones', component: SeparacionComponent, data: { modo: 'mias' } },
-      { path: 'separaciones/registrar', component: SeparacionInsertEdit },
-      { path: 'separaciones/editar/:id', component: SeparacionInsertEdit },
-      { path: 'mis-ventas', component: LotesVendidosComponent, data: { modo: 'vendedor' } }
+      { path: '', loadComponent: () => import('./components/vendedor-panel-lotes/vendedor-panel-lotes.component').then(m => m.VendedorPanelLotesComponent) },
+      { path: 'mensajeria', loadComponent: () => import('./components/mensajeria/mensajeria.component').then(m => m.MensajeriaComponent) },
+      { path: 'separaciones', loadComponent: () => import('./components/separacion-crud/separacion-crud.component').then(m => m.SeparacionComponent), data: { modo: 'mias' } },
+      { path: 'separaciones/registrar', loadComponent: () => import('./components/separacion-insert-edit/separacion-insert-edit').then(m => m.SeparacionInsertEdit) },
+      { path: 'separaciones/editar/:id', loadComponent: () => import('./components/separacion-insert-edit/separacion-insert-edit').then(m => m.SeparacionInsertEdit) },
+      { path: 'mis-ventas', loadComponent: () => import('./components/lotes-vendidos/lotes-vendidos').then(m => m.LotesVendidosComponent), data: { modo: 'vendedor' } }
     ]
   }
 ];

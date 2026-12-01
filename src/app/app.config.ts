@@ -5,7 +5,6 @@ import { routes } from './app.routes';
 import { AuthInterceptor } from './auth/auth-interceptor';
 import { provideToastr } from 'ngx-toastr';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { FormsModule } from '@angular/forms';
 import { provideServiceWorker } from '@angular/service-worker';
 
@@ -15,7 +14,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptors([AuthInterceptor])),
     importProvidersFrom(FormsModule),
-    provideCharts(withDefaultRegisterables()),
 
     // Locale global: todos los pipes (date, number, currency) usarán español por defecto
     { provide: LOCALE_ID, useValue: 'es' },

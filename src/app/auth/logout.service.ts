@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { LoginService } from './login.service';
 import { IdleTimeoutService } from './idle-timeout.service';
 import { WebSocketService } from '../services/websocket.service';
+import { DashboardService } from '../services/dashboard.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,10 +15,14 @@ export class LogoutService {
     private router: Router,
     private loginService: LoginService,
     private idleTimeoutService: IdleTimeoutService,
-    private wsService: WebSocketService
+    private wsService: WebSocketService,
+    private dashboardService: DashboardService
   ) { }
 
   logout(): void {
+    // Evita que el siguiente usuario vea datos cacheados del dashboard
+    this.dashboardService.clearCache();
+
     // Detener el control de inactividad
     this.idleTimeoutService.stopWatching();
 

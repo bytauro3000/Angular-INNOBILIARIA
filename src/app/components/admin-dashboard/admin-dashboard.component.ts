@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DashboardService } from '../../services/dashboard.service';
@@ -13,7 +13,7 @@ import { obtenerFechaPeru } from '../../utils/fecha-peru';
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.scss']
 })
-export class AdminDashboardComponent implements OnInit {
+export class AdminDashboardComponent implements OnInit, OnDestroy {
 
   totales?: DashboardData;
   ingresos?: IngresoDiarioDTO;
@@ -23,6 +23,7 @@ export class AdminDashboardComponent implements OnInit {
   fechaSeleccionada: string = obtenerFechaPeru();
   horaActual: string = '';
   totalContratos = 0;
+  private horaInterval?: ReturnType<typeof setInterval>;
 
   kpiCards: { key: string; label: string; icon: string; color: string; bgGrad: string }[] = [
     { key: 'clientes',   label: 'Clientes',   icon: 'fa-users',          color: '#16a085', bgGrad: 'linear-gradient(135deg, #1abc9c, #16a085)'   },
@@ -44,14 +45,21 @@ export class AdminDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.actualizarHora();
-    setInterval(() => this.actualizarHora(), 60000);
+    this.horaInterval = setInterval(() => this.actualizarHora(), 60000);
     this.cargarTotales();
     this.cargarIngresosDiarios();
   }
 
-  cargarTotales(): void {
+  ngOnDestroy(): void {
+    if (this.horaInterval) {
+      clearInterval(this.horaInterval);
+      this.horaInterval = undefined;
+    }
+  }
+
+  cargarTotales(force = false): void {
     this.cargandoTotales = true;
-    this.dashboardService.getTotales().subscribe({
+    this.dashboardService.getTotales(force).subscribe({
       next: (data) => {
         this.totales = data;
         this.totalContratos = Object.values(data.graficoContratos).reduce(
@@ -63,21 +71,21 @@ export class AdminDashboardComponent implements OnInit {
     });
   }
 
-  cargarIngresosDiarios(): void {
+  cargarIngresosDiarios(force = false): void {
     this.cargandoIngresos = true;
-    this.dashboardService.getIngresosDiarios(this.fechaSeleccionada).subscribe({
+    this.dashboardService.getIngresosDiarios(this.fechaSeleccionada, force).subscribe({
       next: (data) => { this.ingresos = data; this.cargandoIngresos = false; },
       error: () => { this.cargandoIngresos = false; }
     });
   }
 
   onFechaChange(): void {
-    this.cargarIngresosDiarios();
+    this.cargarIngresosDiarios(true);
   }
 
   refrescar(): void {
-    this.cargarTotales();
-    this.cargarIngresosDiarios();
+    this.cargarTotales(true);
+    this.cargarIngresosDiarios(true);
   }
 
   private actualizarHora(): void {

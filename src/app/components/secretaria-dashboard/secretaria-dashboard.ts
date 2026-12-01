@@ -6,13 +6,14 @@ import { DashboardData } from '../../models/dashboard.model';
 import { IngresoDiarioDTO } from '../../dto/ingresodiario.dto';
 import { IngresoMensualDTO } from '../../dto/ingresomensual.dto';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { BaseChartDirective } from 'ng2-charts';
+import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { TipoCambioService } from '../../services/tipo-cambio.service';
 
 @Component({
   selector: 'app-secretaria-dashboard',
   standalone: true,
   imports: [CommonModule, BaseChartDirective, RouterModule],
+  providers: [provideCharts(withDefaultRegisterables())],
   templateUrl: './secretaria-dashboard.html',
   styleUrls: ['./secretaria-dashboard.scss'],
 })
@@ -246,10 +247,10 @@ export class SecretariaDashboard implements OnInit {
 
   // ── Ingresos diarios ───────────────────────────────────────────────────────
 
-  cargarIngresosDiarios(): void {
+  cargarIngresosDiarios(force = false): void {
     this.ingresosCargando = true;
     this.ingresosError    = false;
-    this.dashboardService.getIngresosDiarios().subscribe({
+    this.dashboardService.getIngresosDiarios(undefined, force).subscribe({
       next: (data) => {
         this.ingresos         = data;
         this.ingresosCargando = false;
