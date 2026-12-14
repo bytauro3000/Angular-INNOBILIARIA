@@ -252,16 +252,34 @@ export class PagoletraInsertarComponent implements OnInit, AfterViewInit, OnDest
       this.pagoRequest.observaciones = '';
       return;
     }
-    const primerLote = this.contrato.lotes[0];
-    const mz = primerLote.manzana || '';
-    const lt = primerLote.numeroLote || '';
-    const programa: string =
-      primerLote.programa?.nombrePrograma
-      || primerLote.nombrePrograma
-      || this.contrato.programa?.nombrePrograma
-      || '';
+
+    const lotes = this.contrato.lotes;
+    const lotesStr = this.unirNatural(
+      lotes.map((l: any) => `Mz. ${l.manzana || ''} Lt. ${l.numeroLote || ''}`)
+    );
+
+    const programas = Array.from(new Set(
+      lotes
+        .map((l: any) =>
+          l.programa?.nombrePrograma
+          || l.nombrePrograma
+          || this.contrato.programa?.nombrePrograma
+          || ''
+        )
+        .filter((p: string) => !!p)
+    ));
+    const programaStr = programas.join(' / ');
+
     this.pagoRequest.observaciones =
-      `Pago de letra N° ${this.numeroLetraLimpio} de la Mz. ${mz} Lt. ${lt} del Programa: ${programa}`;
+      `Pago de letra N° ${this.numeroLetraLimpio} de la ${lotesStr}` +
+      (programaStr ? ` del Programa: ${programaStr}` : '');
+  }
+
+  private unirNatural(partes: string[]): string {
+    if (partes.length === 0) return '';
+    if (partes.length === 1) return partes[0];
+    if (partes.length === 2) return `${partes[0]} y ${partes[1]}`;
+    return `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
   }
 
   onMedioPagoChange(): void {

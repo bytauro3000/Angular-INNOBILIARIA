@@ -395,3 +395,130 @@ $border-color: #e9ecef;
 
   .paginacion-controles .btn-paginacion { padding: 6px 12px; font-size: 0.8rem; }
 }
+
+/* ── Separaciones por vencer ───────────────────────────────────────────── */
+.por-vencer-panel {
+  background: linear-gradient(135deg, #fff8e1 0%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  border-left: 5px solid $orange;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 16px rgba(243, 156, 18, 0.12);
+}
+
+.por-vencer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #92400e;
+  margin-bottom: 12px;
+
+  i { color: $orange; font-size: 1.2rem; }
+  h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+}
+
+.por-vencer-count {
+  margin-left: auto;
+  background: $orange;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.por-vencer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.por-vencer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: #fffdf5;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 12px 34px 12px 14px;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(243, 156, 18, 0.2);
+    border-color: $orange;
+  }
+
+  &.vencida {
+    background: #fff1f2;
+    border-color: #fecdd3;
+  }
+
+  .aviso-lote {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: #7c2d12;
+    font-size: 0.9rem;
+    i { color: $orange; }
+  }
+
+  .aviso-programa { font-weight: 700; color: #92400e; }
+
+  .aviso-cliente {
+    max-width: 100%;
+    font-size: 0.8rem;
+    color: #57534e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .aviso-dias {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #b45309;
+    margin-top: 2px;
+
+    &.vencida { color: #b91c1c; }
+  }
+
+  .aviso-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d97706;
+    font-size: 1rem;
+  }
+}
+
+:host-context(body.dark-mode) {
+  .por-vencer-panel {
+    background: linear-gradient(135deg, #3b2f14 0%, #2a2412 100%);
+    border-color: #6b5a1e;
+  }
+
+  .por-vencer-header { color: #fbbf24; }
+
+  .por-vencer-card {
+    background: #2a2412;
+    border-color: #6b5a1e;
+
+    .aviso-lote, .aviso-programa { color: #fbbf24; }
+    .aviso-cliente { color: #cbd5e1; }
+    .aviso-dias { color: #fbbf24; }
+    .aviso-dias.vencida { color: #f87171; }
+  }
+}
