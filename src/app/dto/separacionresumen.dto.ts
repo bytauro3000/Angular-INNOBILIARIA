@@ -8,5 +8,5 @@ export interface SeparacionResumen {
   estadoSeparacion: EstadoSeparacion;
   nomVendedor: string;
   clientes: { nombreCompleto: string; numDoc: string }[];
-  lotes: { manzana: string; numeroLote: string; nombrePrograma?: string | null }[];
+  lotes: { manzana: string; numeroLote: string }[];
 }

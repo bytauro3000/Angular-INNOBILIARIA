@@ -14,40 +14,11 @@
     </button>
   </div>
 
-  <div class="por-vencer-panel" *ngIf="avisosPorVencer.length > 0">
-    <div class="por-vencer-header">
-      <i class="bi bi-exclamation-triangle-fill"></i>
-      <h3>Separaciones por vencer</h3>
-      <span class="por-vencer-count">{{ avisosPorVencer.length }}</span>
-    </div>
-
-    <div class="por-vencer-grid">
-      <button
-        type="button"
-        class="por-vencer-card"
-        *ngFor="let aviso of avisosPorVencer; trackBy: trackByAviso"
-        [class.vencida]="aviso.vencida"
-        (click)="irATarjeta(aviso.separacion.idSeparacion)"
-        [title]="'Ver separación de ' + (aviso.separacion.clientes[0]?.nombreCompleto || '')">
-        <span class="aviso-lote">
-          <i class="bi bi-geo-alt-fill"></i>
-          Mz. {{ aviso.manzana }} Lt. {{ aviso.numeroLote }}
-          <span class="aviso-programa" *ngIf="aviso.programaAbreviado"> - {{ aviso.programaAbreviado }}</span>
-        </span>
-        <span class="aviso-cliente">{{ aviso.separacion.clientes[0]?.nombreCompleto || 'Sin cliente' }}</span>
-        <span class="aviso-dias" [class.vencida]="aviso.vencida">
-          <i class="bi" [ngClass]="aviso.vencida ? 'bi-x-octagon-fill' : 'bi-hourglass-split'"></i>
-          {{ textoDias(aviso.diasRestantes) }}
-        </span>
-        <i class="bi bi-chevron-right aviso-arrow"></i>
-      </button>
-    </div>
-  </div>
-
   <div class="tabla-wrapper">
     <table class="table-custom">
       <thead>
         <tr>
+          <th style="width: 50px;">ID</th>
           <th>Cliente</th>
           <th>DNI/RUC</th>
           <th>Mz - Lt</th>
@@ -61,6 +32,8 @@
       </thead>
       <tbody>
         <tr *ngFor="let s of paginasSeparaciones">
+          <td class="text-center" data-label="ID">{{ s.idSeparacion }}</td>
+
           <td data-label="Cliente">
             <div *ngFor="let c of s.clientes">{{ c.nombreCompleto }}</div>
           </td>
@@ -70,10 +43,7 @@
           </td>
 
           <td class="text-center" data-label="Mz - Lt">
-            <div *ngFor="let l of s.lotes">
-              Mz. {{ l.manzana }} - Lt. {{ l.numeroLote }}
-              <span *ngIf="l.nombrePrograma"> · {{ abreviarPrograma(l.nombrePrograma) }}</span>
-            </div>
+            <div *ngFor="let l of s.lotes">Mz. {{ l.manzana }} - Lt. {{ l.numeroLote }}</div>
           </td>
 
           <td data-label="Vendedor">{{ s.nomVendedor }}</td>
@@ -100,7 +70,7 @@
         </tr>
 
         <tr *ngIf="paginasSeparaciones.length === 0">
-          <td colspan="9" class="no-data">No hay separaciones registradas.</td>
+          <td colspan="10" class="no-data">No hay separaciones registradas.</td>
         </tr>
       </tbody>
     </table>
