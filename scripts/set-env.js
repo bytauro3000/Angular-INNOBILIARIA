@@ -51,8 +51,8 @@ const marcas = {
     short_name: 'VMA',
     description:
       'Portal de Inmobiliaria & Inversiones VMA E.I.R.L: Proyecto Programa de Vivienda Los Aries, consulta de lotes, letras y pagos.',
-    background_color: '#F7F3EC',
-    theme_color: '#16212E',
+    background_color: '#1E293B',
+    theme_color: '#FC001C',
     iconDir: 'icons/vma',
   },
 };
