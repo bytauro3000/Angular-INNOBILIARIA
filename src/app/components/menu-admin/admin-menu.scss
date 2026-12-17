@@ -706,49 +706,49 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
-// ── VMA · menú admin rojo intenso ──
+// ── VMA · menú admin fucsia suave ──
 .admin-layout.vma {
   background: #f7f3ec;
 
   .main-content { background: #f7f3ec; }
 
-  .sidebar-overlay { background: rgba(68, 0, 8, 0.55); }
+  .sidebar-overlay { background: rgba(74, 26, 47, 0.5); }
 
   .sidebar {
     background:
-      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 255, 255, 0.09), transparent 60%),
-      #C40018;
-    box-shadow: 4px 0 32px rgba(120, 0, 14, 0.32);
+      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 255, 255, 0.1), transparent 60%),
+      #B54876;
+    box-shadow: 4px 0 32px rgba(105, 38, 68, 0.28);
 
     &::after { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.35), transparent); }
   }
 
   .sidebar-header {
-    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-bottom-color: rgba(255, 255, 255, 0.18);
 
-    &::after { background: linear-gradient(90deg, transparent, #FFD1D6, transparent); opacity: 0.85; }
+    &::after { background: linear-gradient(90deg, transparent, #F2A7C6, transparent); opacity: 0.9; }
 
     .escudo-img {
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 2px 10px rgba(70, 0, 8, 0.25);
+      box-shadow: 0 2px 10px rgba(105, 38, 68, 0.24);
     }
 
     .header-text h3 { color: #FFFFFF; }
-    .header-text .header-subtitle { color: #FFE1E5; }
+    .header-text .header-subtitle { color: #FFE4EF; }
 
     .toggle-btn {
-      color: #FFD1D6;
-      border-color: rgba(255, 255, 255, 0.18);
-      &:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+      color: #F7C6DA;
+      border-color: rgba(255, 255, 255, 0.2);
+      &:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.42); }
     }
   }
 
   .nav-item > a {
-    color: #FFE9EB;
+    color: #FFF4F8;
 
-    .nav-icon { color: #FFB3BC; }
-    .nav-indicator { background: linear-gradient(180deg, #FFFFFF, #FFD1D6); }
-    .nav-arrow { color: #FFB3BC; }
+    .nav-icon { color: #F7C6DA; }
+    .nav-indicator { background: linear-gradient(180deg, #FFFFFF, #FFD6E5); }
+    .nav-arrow { color: #F7C6DA; }
 
     &:hover {
       background: rgba(255, 255, 255, 0.14);
@@ -757,7 +757,7 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     &.active {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent);
       color: #FFFFFF;
       .nav-icon { color: #FFFFFF; filter: none; }
       .nav-arrow { color: #FFFFFF; }
@@ -765,26 +765,26 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .nav-item.has-submenu .submenu {
-    border-left-color: rgba(255, 255, 255, 0.3);
+    border-left-color: rgba(255, 255, 255, 0.28);
 
     li a {
-      color: #FFE1E5;
-      .submenu-icon { color: #FFB3BC; }
+      color: #FFE4EF;
+      .submenu-icon { color: #F7C6DA; }
       &:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); .submenu-icon { color: #FFFFFF; } }
-      &.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.2); .submenu-icon { color: #FFFFFF; } }
+      &.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.18); .submenu-icon { color: #FFFFFF; } }
     }
   }
 
   .nav-item.has-submenu.open > a .nav-arrow { color: #FFFFFF; }
 
   .theme-toggle {
-    color: #FFB3BC;
+    color: #F7C6DA;
     &:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); }
     &.active { color: #FFFFFF; text-shadow: none; }
   }
 
   .sidebar-footer {
-    border-top-color: rgba(255, 255, 255, 0.16);
+    border-top-color: rgba(255, 255, 255, 0.18);
 
     .user-card {
       background: rgba(0, 0, 0, 0.14);
@@ -792,33 +792,33 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .user-avatar {
-      background: #FFE9EB;
-      color: #8F0010;
-      box-shadow: 0 2px 8px rgba(70, 0, 8, 0.25);
+      background: #FFE4EF;
+      color: #8A3558;
+      box-shadow: 0 2px 8px rgba(105, 38, 68, 0.24);
     }
 
     .user-info .user-name { color: #FFFFFF; }
-    .user-info .user-role { color: #FFE1E5; }
+    .user-info .user-role { color: #FFE4EF; }
   }
 
   .admin-layout.colapsado .nav-item.has-submenu .submenu {
-    background: #9E0013;
+    background: #963A60;
     border-color: rgba(255, 255, 255, 0.16);
   }
 
   .nav-item > a[data-tooltip]::before,
   .btn-logout[data-tooltip]::before {
-    background: #8F0010;
+    background: #8A3558;
     color: #FFFFFF;
   }
 
   .mobile-toggle {
-    background: #C40018;
-    border-color: rgba(255, 255, 255, 0.3);
+    background: #B54876;
+    border-color: rgba(255, 255, 255, 0.32);
     color: #FFFFFF;
-    box-shadow: 0 4px 16px rgba(70, 0, 8, 0.35);
-    &:hover { background: #A80014; }
-    &.is-open { background: #FFFFFF; color: #A80014; }
+    box-shadow: 0 4px 16px rgba(105, 38, 68, 0.32);
+    &:hover { background: #A03D69; }
+    &.is-open { background: #FFFFFF; color: #8A3558; }
   }
 }
 
