@@ -1,4 +1,4 @@
-$collapsed-w:  64px;
+﻿$collapsed-w:  64px;
 $expanded-w:   272px;
 
 // ── Paleta Navy + Gold (premium inmobiliario) ─────
@@ -712,13 +712,13 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
 
   .main-content { background: #f7f3ec; }
 
-  .sidebar-overlay { background: rgba(74, 26, 47, 0.5); }
+  .sidebar-overlay { background: rgba(0, 0, 0, 0.62); }
 
   .sidebar {
     background:
       radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 255, 255, 0.1), transparent 60%),
-      #B54876;
-    box-shadow: 4px 0 32px rgba(105, 38, 68, 0.28);
+      #0D0D0D;
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.28);
 
     &::after { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.35), transparent); }
   }
@@ -726,18 +726,18 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   .sidebar-header {
     border-bottom-color: rgba(255, 255, 255, 0.18);
 
-    &::after { background: linear-gradient(90deg, transparent, #F2A7C6, transparent); opacity: 0.9; }
+    &::after { background: linear-gradient(90deg, transparent, #FF4FB0, transparent); opacity: 0.9; }
 
     .escudo-img {
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 2px 10px rgba(105, 38, 68, 0.24);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
     }
 
     .header-text h3 { color: #FFFFFF; }
-    .header-text .header-subtitle { color: #FFE4EF; }
+    .header-text .header-subtitle { color: #FF4FB0; }
 
     .toggle-btn {
-      color: #F7C6DA;
+      color: #FF7AC4;
       border-color: rgba(255, 255, 255, 0.2);
       &:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.42); }
     }
@@ -746,9 +746,9 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   .nav-item > a {
     color: #FFF4F8;
 
-    .nav-icon { color: #F7C6DA; }
-    .nav-indicator { background: linear-gradient(180deg, #FFFFFF, #FFD6E5); }
-    .nav-arrow { color: #F7C6DA; }
+    .nav-icon { color: #FF7AC4; }
+    .nav-indicator { background: linear-gradient(180deg, #FFFFFF, #FF7AC4); }
+    .nav-arrow { color: #FF7AC4; }
 
     &:hover {
       background: rgba(255, 255, 255, 0.14);
@@ -768,8 +768,8 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
     border-left-color: rgba(255, 255, 255, 0.28);
 
     li a {
-      color: #FFE4EF;
-      .submenu-icon { color: #F7C6DA; }
+      color: #F1F1F1;
+      .submenu-icon { color: #FF7AC4; }
       &:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); .submenu-icon { color: #FFFFFF; } }
       &.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.18); .submenu-icon { color: #FFFFFF; } }
     }
@@ -778,7 +778,7 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   .nav-item.has-submenu.open > a .nav-arrow { color: #FFFFFF; }
 
   .theme-toggle {
-    color: #F7C6DA;
+    color: #FF7AC4;
     &:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); }
     &.active { color: #FFFFFF; text-shadow: none; }
   }
@@ -792,33 +792,33 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .user-avatar {
-      background: #FFE4EF;
-      color: #8A3558;
-      box-shadow: 0 2px 8px rgba(105, 38, 68, 0.24);
+      background: #FF4FB0;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
     }
 
     .user-info .user-name { color: #FFFFFF; }
-    .user-info .user-role { color: #FFE4EF; }
+    .user-info .user-role { color: #FF4FB0; }
   }
 
   .admin-layout.colapsado .nav-item.has-submenu .submenu {
-    background: #963A60;
+    background: #141414;
     border-color: rgba(255, 255, 255, 0.16);
   }
 
   .nav-item > a[data-tooltip]::before,
   .btn-logout[data-tooltip]::before {
-    background: #8A3558;
+    background: #141414;
     color: #FFFFFF;
   }
 
   .mobile-toggle {
-    background: #B54876;
+    background: #0D0D0D;
     border-color: rgba(255, 255, 255, 0.32);
     color: #FFFFFF;
-    box-shadow: 0 4px 16px rgba(105, 38, 68, 0.32);
-    &:hover { background: #A03D69; }
-    &.is-open { background: #FFFFFF; color: #8A3558; }
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    &:hover { background: #141414; }
+    &.is-open { background: #FFFFFF; color: #141414; }
   }
 }
 
@@ -826,3 +826,4 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   background: #0D0D0D;
   .main-content { background: #0D0D0D; }
 }
+

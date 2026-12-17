@@ -922,8 +922,8 @@ $ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 // ── VMA · encabezado del dashboard en rojo ──
 :host-context(.admin-layout.vma) .hero-header {
-  background: linear-gradient(135deg, #B54876 0%, #9D3D66 60%, #8A3558 100%);
-  box-shadow: 0 10px 32px rgba(105, 38, 68, 0.28);
+  background: linear-gradient(135deg, #0D0D0D 0%, #141414 60%, #1C1C1E 100%);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
 
   .hero-bg {
     background-image:
@@ -931,4 +931,5 @@ $ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   }
 }
+
 
