@@ -319,3 +319,15 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   .hero-right { width: 100%; }
   .section-head { flex-direction: column; align-items: flex-start; }
 }
+
+// ── VMA · encabezado de sesiones en rojo ──
+:host-context(.admin-layout.vma) .hero-header {
+  background: linear-gradient(135deg, #C40018 0%, #A80014 60%, #8F0010 100%);
+  box-shadow: 0 10px 32px rgba(120, 0, 14, 0.28);
+
+  .hero-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+}

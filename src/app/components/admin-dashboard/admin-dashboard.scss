@@ -919,3 +919,15 @@ $ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   .ingreso-card.total-card { grid-column: 1 / -1; }
   .contratos-grid { grid-template-columns: 1fr; }
 }
+
+// ── VMA · encabezado del dashboard en rojo ──
+:host-context(.admin-layout.vma) .hero-header {
+  background: linear-gradient(135deg, #C40018 0%, #A80014 60%, #8F0010 100%);
+  box-shadow: 0 10px 32px rgba(120, 0, 14, 0.28);
+
+  .hero-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+}
