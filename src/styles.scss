@@ -1364,21 +1364,59 @@ body.brand-vma .modal-content .modal-body label,
 body.brand-vma .confirm-modal p,
 body.brand-vma .confirm-modal h3 { color: #1F2937 !important; }
 
-body.brand-vma .modal-body input,
-body.brand-vma .modal-body select,
-body.brand-vma .modal-body textarea,
-body.brand-vma .pin-modal-body input,
-body.brand-vma .tc-modal-body input {
-  background: #FAF8F9 !important;
+body.brand-vma.brand-vma.brand-vma .modal-body input,
+body.brand-vma.brand-vma.brand-vma .modal-body select,
+body.brand-vma.brand-vma.brand-vma .modal-body textarea,
+body.brand-vma.brand-vma.brand-vma .modal-body .form-control,
+body.brand-vma.brand-vma.brand-vma .modal-body .form-select,
+body.brand-vma.brand-vma.brand-vma .pin-modal-body input,
+body.brand-vma.brand-vma.brand-vma .pin-modal-body select,
+body.brand-vma.brand-vma.brand-vma .tc-modal-body input,
+body.brand-vma.brand-vma.brand-vma .tc-modal-body select {
+  background-color: #FAF8F9 !important;
   border-color: #E3D8DD !important;
   color: #111827 !important;
-  border-radius: 8px;
+  border-radius: 8px !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #C2185B;
+  opacity: 1 !important;
 
   &:focus {
     border-color: #C2185B !important;
-    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     box-shadow: 0 0 0 3px rgba(255, 79, 176, 0.16) !important;
   }
+}
+
+body.brand-vma.brand-vma.brand-vma .modal-body select,
+body.brand-vma.brand-vma.brand-vma .pin-modal-body select,
+body.brand-vma.brand-vma.brand-vma .tc-modal-body select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2185B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 16px !important;
+  padding-right: 34px !important;
+}
+
+body.brand-vma.brand-vma.brand-vma .modal-body select option,
+body.brand-vma.brand-vma.brand-vma .pin-modal-body select option,
+body.brand-vma.brand-vma.brand-vma .tc-modal-body select option {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+}
+
+body.brand-vma.brand-vma.brand-vma .modal-body label,
+body.brand-vma.brand-vma.brand-vma .pin-modal-body label,
+body.brand-vma.brand-vma.brand-vma .tc-modal-body label {
+  color: #0D0D0D !important;
+}
+
+body.brand-vma.brand-vma.brand-vma .modal-body .text-muted,
+body.brand-vma.brand-vma.brand-vma .modal-body small {
+  color: #6B7280 !important;
 }
 
 body.brand-vma .modal-header .btn-close,
