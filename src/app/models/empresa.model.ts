@@ -2,6 +2,7 @@ export interface EmpresaPublic {
   nombreLegal: string;
   nombreComercial: string;
   ruc: string;
+  marca?: string;
   direccion: string;
   telefono: string;
   celular: string;
@@ -10,6 +11,10 @@ export interface EmpresaPublic {
   logoSmallUrl?: string;
   paginaWeb: string;
   whatsapp: string;
+  ubigeo?: string;
+  distrito?: string;
+  provincia?: string;
+  departamento?: string;
 }
 
 export interface EmpresaResponse {
@@ -17,6 +22,7 @@ export interface EmpresaResponse {
   nombreLegal: string;
   nombreComercial: string;
   ruc: string;
+  marca?: string;
   direccion: string;
   telefono: string;
   celular: string;
@@ -46,6 +52,7 @@ export interface EmpresaRequest {
   nombreLegal: string;
   nombreComercial?: string;
   ruc: string;
+  marca?: string;
   direccion?: string;
   telefono?: string;
   celular?: string;

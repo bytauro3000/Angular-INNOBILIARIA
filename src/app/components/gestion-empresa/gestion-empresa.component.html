@@ -30,6 +30,14 @@
         <input type="text" [(ngModel)]="form.ruc" placeholder="20537853108" maxlength="11" />
       </div>
       <div class="field-group">
+        <label>Marca</label>
+        <select [(ngModel)]="form.marca">
+          <option value="IVAN">IVAN</option>
+          <option value="MERRUIC">MERRUIC</option>
+          <option value="VMA">VMA</option>
+        </select>
+      </div>
+      <div class="field-group">
         <label>Dirección</label>
         <input type="text" [(ngModel)]="form.direccion" placeholder="Dirección fiscal" />
       </div>

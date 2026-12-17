@@ -121,6 +121,37 @@ $teal: #14b8a6;
   background: linear-gradient(135deg, rgba(11, 42, 59, 0.94), rgba(11, 77, 69, 0.9));
 }
 
+// ── VMA (grafito + rojo #FC001C) ─────────────────────────────────────────────
+.portal-login-vma .branding-panel .branding-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(180, 0, 20, 0.9));
+}
+
+.portal-login-vma .branding-panel .branding-features li i {
+  color: #FECACA;
+}
+
+.portal-login.portal-login-vma .form-panel {
+  background: #fdf5f5;
+
+  .form-wrapper {
+    border-top: 4px solid #FC001C;
+  }
+}
+
+.portal-login-vma .form-hint {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #7f1d1d;
+
+  i {
+    color: #FC001C;
+  }
+}
+
+.portal-login-vma .portal-loading .spinner {
+  border-top-color: #FC001C;
+}
+
 // ── Panel del formulario ─────────────────────────────────────────────────────
 .form-panel {
   display: flex;
@@ -164,7 +195,7 @@ $teal: #14b8a6;
   }
 }
 
-.portal-login:not(.portal-login-merruic) .form-panel .form-wrapper {
+.portal-login:not(.portal-login-merruic):not(.portal-login-vma) .form-panel .form-wrapper {
   border-top: 4px solid $verde;
 }
 

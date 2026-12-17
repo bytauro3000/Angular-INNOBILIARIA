@@ -8,7 +8,7 @@ import { ThemeService } from '../../services/theme.service';
 import { DistritoService } from '../../services/distrito.service';
 import { EmpresaService } from '../../services/empresa.service';
 import { EmpresaPublic } from '../../models/empresa.model';
-import { environment } from '../../../environments/environment';
+import { brandFallback, getBrand } from '../../utils/brand';
 import { AiAssistantComponent } from '../ai-assistant/ai-assistant.component';
 
 type SubmenuKey = 'clientes' | 'contrato' | 'vendedores' | 'lotes' | 'servicios' | 'reportes';
@@ -37,17 +37,20 @@ export class SecretariaMenuComponent implements OnInit, OnDestroy {
     private hoverCloseTimeout: any = null;
 
     empresaData: EmpresaPublic | null = null;
-    isMerruic = environment.apiUrl.includes('ms-gateway-latest');
+    private readonly brand = getBrand();
+    isMerruic = this.brand === 'merruic';
+    isVma = this.brand === 'vma';
 
     get logoDefault(): string {
-        if (this.isMerruic) {
-            return 'https://res.cloudinary.com/dlgqaifrk/image/upload/f_auto,q_auto/v1785274320/ChatGPT%20Image%2028%20jul%202026%2C%2003_48_23%20p.m._1785274320104.png';
-        }
-        return 'https://res.cloudinary.com/dlgqaifrk/image/upload/f_auto,q_auto/v1773723460/logo_y1ygeg.png';
+        return brandFallback(this.brand).small;
     }
 
     get nombreComercialDefault(): string {
-        return this.isMerruic ? 'Inmobiliaria Merruic' : 'Inmobiliaria Ivan';
+        return brandFallback(this.brand).nombre;
+    }
+
+    get etiquetaPrograma(): string {
+        return this.isVma ? 'Proyectos' : 'Programas';
     }
 
     constructor(

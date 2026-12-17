@@ -1,0 +1,10 @@
+{
+  "buildCommand": "node scripts/set-env.js && ng build --configuration production",
+  "outputDirectory": "dist/frontend/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

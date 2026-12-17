@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { CurrencyFormatterDirective } from '../../directives/currency-formatter';
 import { obtenerFechaPeru } from '../../utils/fecha-peru';
 import { EmpresaService } from '../../services/empresa.service';
+import { getBrand } from '../../utils/brand';
 
 @Component({
   selector: 'app-letracambio-insertar',
@@ -40,7 +41,13 @@ export class LetracambioInsertarComponent implements OnInit {
   cargando = false;
   success: string | null = null;
 
-  isMerruic = false;
+  private readonly brand = getBrand();
+  isMerruic = this.brand === 'merruic';
+  isVma = this.brand === 'vma';
+  private empresaCargada = false;
+  private empresaDistrito = '';
+  private empresaUbigeo = '';
+  private distritoDefaultAplicado = false;
 
   constructor(
     private distritoService: DistritoService,
@@ -61,14 +68,54 @@ export class LetracambioInsertarComponent implements OnInit {
   detectarEmpresa(): void {
     this.empresaService.obtenerEmpresa().subscribe({
       next: (empresa) => {
-        this.isMerruic = empresa.ruc === '20552273223';
-        // Actualizar distrito por defecto segun la empresa
-        this.generarLetrasRequest.idDistrito = this.isMerruic ? 28 : 8;
+        const marcaEmpresa = (empresa.marca || '').trim().toUpperCase();
+        if (marcaEmpresa === 'MERRUIC' || marcaEmpresa === 'VMA' || marcaEmpresa === 'IVAN') {
+          this.isMerruic = marcaEmpresa === 'MERRUIC';
+          this.isVma = marcaEmpresa === 'VMA';
+        }
+        this.empresaDistrito = empresa.distrito || '';
+        this.empresaUbigeo = empresa.ubigeo || '';
+        this.empresaCargada = true;
+        this.aplicarDistritoPorDefecto();
       },
       error: () => {
-        this.isMerruic = false;
+        this.empresaCargada = true;
+        this.empresaDistrito = this.isMerruic ? '' : 'LOS OLIVOS';
+        this.aplicarDistritoPorDefecto();
       }
     });
+  }
+
+  /**
+   * Resuelve el distrito por defecto de las letras usando el ubigeo/nombre de
+   * la empresa activa (evita IDs fijos que cambian entre bases de datos).
+   */
+  private aplicarDistritoPorDefecto(): void {
+    if (this.distritoDefaultAplicado || !this.empresaCargada || this.distritos.length === 0) return;
+
+    const normalizar = (valor: string) =>
+      valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+
+    let match: Distrito | undefined;
+    if (this.empresaUbigeo) {
+      match = this.distritos.find(
+        (d) => (d.codigoUbigeo || '').trim() === this.empresaUbigeo.trim()
+      );
+    }
+    if (!match && this.empresaDistrito) {
+      const objetivo = normalizar(this.empresaDistrito);
+      match = this.distritos.find((d) => normalizar(d.nombre || '') === objetivo);
+    }
+    if (!match && !this.isMerruic) {
+      match = this.distritos.find((d) =>
+        normalizar(d.nombre || '').includes('LOS OLIVOS')
+      );
+    }
+
+    if (match?.idDistrito) {
+      this.generarLetrasRequest.idDistrito = match.idDistrito;
+      this.distritoDefaultAplicado = true;
+    }
   }
 
   /** Llamado por ngModel cuando la directiva actualiza el valor numérico del importe */
@@ -124,6 +171,7 @@ export class LetracambioInsertarComponent implements OnInit {
       next: (data) => {
         this.distritos = data;
         this.cargandoDistritos = false;
+        this.aplicarDistritoPorDefecto();
       },
       error: (err) => {
         console.error(err);
@@ -136,8 +184,8 @@ export class LetracambioInsertarComponent implements OnInit {
     const fechaHoyPeru = obtenerFechaPeru();
 
     return {
-      // Default Los Olivos (8), se actualiza al cargar empresa
-      idDistrito: 8,
+      // Se resuelve segun el distrito/ubigeo de la empresa activa
+      idDistrito: null,
       fechaGiro: fechaHoyPeru,
       fechaVencimientoInicial: fechaHoyPeru,
       importe: '',

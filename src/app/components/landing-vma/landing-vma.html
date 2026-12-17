@@ -1,0 +1,310 @@
+<!-- NAVBAR -->
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="container navbar-inner">
+    <a href="#inicio" class="navbar-brand" (click)="scrollA('inicio', $event)">
+      <img [src]="logoHeader" [alt]="nombreComercial" class="navbar-logo" />
+    </a>
+
+    <nav class="navbar-links">
+      <a href="#inicio" (click)="scrollA('inicio', $event)">Inicio</a>
+      <a href="#proyecto" (click)="scrollA('proyecto', $event)">Proyecto</a>
+      <a href="#beneficios" (click)="scrollA('beneficios', $event)">Beneficios</a>
+      <a href="#nosotros" (click)="scrollA('nosotros', $event)">Nosotros</a>
+      <a href="#contacto" (click)="scrollA('contacto', $event)">Contacto</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener" class="btn-whatsapp-nav"
+         *ngIf="whatsappUrl">
+        <i class="fab fa-whatsapp"></i> Escríbenos
+      </a>
+      <a routerLink="/login" class="btn-login-nav">
+        <i class="fas fa-user"></i> Ingresar
+      </a>
+      <button class="navbar-toggle" (click)="toggleMenu()" [class.active]="menuAbierto()"
+              [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="navbar-backdrop" [class.open]="menuAbierto()" (click)="toggleMenu()"></div>
+<nav class="navbar-mobile" [class.open]="menuAbierto()">
+  <a href="#inicio" (click)="scrollA('inicio', $event)">Inicio</a>
+  <a href="#proyecto" (click)="scrollA('proyecto', $event)">Proyecto</a>
+  <a href="#beneficios" (click)="scrollA('beneficios', $event)">Beneficios</a>
+  <a href="#nosotros" (click)="scrollA('nosotros', $event)">Nosotros</a>
+  <a href="#contacto" (click)="scrollA('contacto', $event)">Contacto</a>
+  <a routerLink="/login" (click)="toggleMenu()" class="btn-login-mobile">
+    <i class="fas fa-user"></i> Iniciar sesión
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-bg">
+    <img
+      src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80&auto=format&fit=crop"
+      alt="Programa de Vivienda Los Aries en Los Olivos"
+      loading="eager"
+    />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-content">
+    <span class="hero-badge">
+      <i class="fas fa-location-arrow"></i> Los Olivos, Lima · Programa de Vivienda Los Aries
+    </span>
+    <h1>
+      Tu próximo terreno en
+      <span class="hero-highlight">Los Olivos</span>
+    </h1>
+    <p class="hero-subtitle">
+      {{ nombreComercial }} te presenta su proyecto Programa de Vivienda Los Aries:
+      lotes de vivienda con título de propiedad, financiamiento directo y una
+      ubicación estratégica en Lima Norte.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#proyecto" (click)="scrollA('proyecto', $event)" class="btn btn-primary">
+        Conocer el proyecto <i class="fas fa-arrow-right"></i>
+      </a>
+      <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener"
+         class="btn btn-whatsapp" *ngIf="whatsappUrl">
+        <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="container hero-strip-inner">
+      <div class="strip-item"><i class="fas fa-file-contract"></i><span>Título de propiedad</span></div>
+      <div class="strip-item"><i class="fas fa-hand-holding-usd"></i><span>Financiamiento directo</span></div>
+      <div class="strip-item"><i class="fas fa-map-marker-alt"></i><span>Los Olivos, Lima</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTO -->
+<section id="proyecto" class="section proyecto-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">// Nuestro proyecto</span>
+      <h2>Programa de Vivienda <span class="text-accent">Los Aries</span></h2>
+      <p>
+        Un solo proyecto pensado para familias que buscan construir su hogar en una
+        zona consolidada de Los Olivos, con asesoría completa durante la compra.
+      </p>
+    </div>
+
+    <article class="proyecto-card reveal">
+      <div class="proyecto-img">
+        <img
+          src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80&auto=format&fit=crop"
+          alt="Programa de Vivienda Los Aries"
+          loading="lazy"
+        />
+        <span class="proyecto-badge">Lotes disponibles</span>
+      </div>
+      <div class="proyecto-body">
+        <span class="proyecto-location">
+          <i class="fas fa-map-marker-alt"></i> Los Olivos, Lima - Perú
+        </span>
+        <h3>Programa de Vivienda Los Aries</h3>
+        <p>
+          Elige el lote que mejor se adapte a tu familia. Te acompañamos con
+          documentación, financiamiento y atención personalizada.
+        </p>
+        <ul class="proyecto-features">
+          <li><i class="fas fa-check"></i> Lotes con título de propiedad</li>
+          <li><i class="fas fa-check"></i> Financiamiento directo</li>
+          <li><i class="fas fa-check"></i> Ubicación en Los Olivos</li>
+        </ul>
+        <div class="proyecto-actions">
+          <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener"
+             class="btn btn-primary" *ngIf="whatsappUrl">
+            Consultar disponibilidad <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contacto" (click)="scrollA('contacto', $event)" class="btn btn-ghost">
+            Contáctanos
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios" class="section beneficios-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">// ¿Por qué elegirnos?</span>
+      <h2>Una inversión con <span class="text-accent">respaldo</span></h2>
+      <p>Te acompañamos en cada paso, con transparencia y seguridad.</p>
+    </div>
+
+    <div class="beneficios-grid reveal-stagger">
+      <div *ngFor="let b of beneficios" class="beneficio-card">
+        <div class="beneficio-icon"><i class="fas {{ b.icono }}"></i></div>
+        <h3>{{ b.titulo }}</h3>
+        <p>{{ b.descripcion }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="section nosotros-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">// Nosotros</span>
+      <h2>Construimos confianza para tu <span class="text-accent">patrimonio</span></h2>
+      <p>
+        Somos {{ empresaData?.nombreLegal || 'INMOBILIARIA & INVERSIONES VMA E.I.R.L.' }},
+        una empresa peruana enfocada en brindar opciones de terreno claras y seguras.
+      </p>
+    </div>
+
+    <div class="nosotros-grid reveal-stagger">
+      <article class="nosotros-card">
+        <div class="card-seal"><i class="fas fa-bullseye"></i></div>
+        <h3>Misión</h3>
+        <p>
+          Facilitar a las familias el acceso a un lote de vivienda bien ubicado, con
+          información transparente y respaldo legal.
+        </p>
+      </article>
+      <article class="nosotros-card">
+        <div class="card-seal"><i class="fas fa-eye"></i></div>
+        <h3>Visión</h3>
+        <p>
+          Ser reconocidos en Lima Norte por la seriedad, el cumplimiento y la
+          cercanía con cada cliente.
+        </p>
+      </article>
+      <article class="nosotros-card">
+        <div class="card-seal"><i class="fas fa-handshake"></i></div>
+        <h3>Valores</h3>
+        <p>
+          Transparencia, compromiso y atención personalizada en cada etapa de tu
+          inversión.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section contacto-section">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="contacto-info reveal">
+        <span class="section-tag light">// Contáctanos</span>
+        <h2>¿Te interesa el <span class="text-accent">Programa Los Aries</span>?</h2>
+        <p>
+          Escríbenos y un asesor se pondrá en contacto contigo para brindarte
+          más información sobre los lotes y financiamiento.
+        </p>
+
+        <div class="contacto-items">
+          <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener" class="contacto-item" *ngIf="whatsappUrl">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>{{ telefono }}</span>
+            </div>
+          </a>
+          <a [attr.href]="telefonoFijo ? ('tel:' + telefonoFijo) : null" class="contacto-item" *ngIf="telefonoFijo">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <strong>Teléfono</strong>
+              <span>{{ telefonoFijo }}</span>
+            </div>
+          </a>
+          <a [attr.href]="correo ? ('mailto:' + correo) : null" class="contacto-item" *ngIf="correo">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Correo</strong>
+              <span>{{ correo }}</span>
+            </div>
+          </a>
+          <div class="contacto-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Ubicación</strong>
+              <span>{{ direccion }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacto-mapa reveal">
+        <h3>Nuestra oficina</h3>
+        <p class="mapa-direccion">
+          <i class="fas fa-map-marker-alt"></i> {{ direccion }}
+        </p>
+        <div class="mapa-iframe-wrapper">
+          <iframe
+            [src]="mapaUrl"
+            width="100%"
+            height="320"
+            style="border: 0; border-radius: 12px"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de la oficina"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="landing-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <img [src]="logoFooter" [alt]="nombreComercial" class="footer-logo" />
+        <p>
+          {{ empresaData?.nombreLegal || 'INMOBILIARIA & INVERSIONES VMA E.I.R.L.' }}
+          · RUC {{ ruc }}
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces</h4>
+        <a href="#inicio" (click)="scrollA('inicio', $event)">Inicio</a>
+        <a href="#proyecto" (click)="scrollA('proyecto', $event)">Proyecto</a>
+        <a href="#beneficios" (click)="scrollA('beneficios', $event)">Beneficios</a>
+        <a href="#contacto" (click)="scrollA('contacto', $event)">Contacto</a>
+        <a routerLink="/login">Acceso personal</a>
+        <a routerLink="/portal/login">Portal del cliente</a>
+      </div>
+      <div class="footer-col">
+        <h4>Proyecto</h4>
+        <a href="#proyecto" (click)="scrollA('proyecto', $event)">Programa de Vivienda Los Aries</a>
+        <span><i class="fas fa-map-marker-alt"></i> Los Olivos, Lima</span>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener" *ngIf="whatsappUrl">
+          <i class="fab fa-whatsapp"></i> {{ telefono }}
+        </a>
+        <a [attr.href]="correo ? ('mailto:' + correo) : null" *ngIf="correo">
+          <i class="fas fa-envelope"></i> {{ correo }}
+        </a>
+        <span><i class="fas fa-map-marker-alt"></i> {{ direccion }}</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {{ anioActual }} {{ nombreComercial }} · RUC {{ ruc }} · Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener" class="fab-whatsapp"
+   title="Hablar por WhatsApp" *ngIf="whatsappUrl">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<app-chat-widget></app-chat-widget>

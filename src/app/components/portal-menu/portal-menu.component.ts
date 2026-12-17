@@ -6,7 +6,7 @@ import { EmpresaService } from '../../services/empresa.service';
 import { EmpresaPublic } from '../../models/empresa.model';
 import { TokenService } from '../../auth/token.service';
 import { ThemeService } from '../../services/theme.service';
-import { environment } from '../../../environments/environment';
+import { brandFallback, getBrand } from '../../utils/brand';
 
 declare const google: any;
 
@@ -24,7 +24,9 @@ declare const google: any;
 export class PortalMenuComponent implements OnInit {
 
   empresaData: EmpresaPublic | null = null;
-  isMerruic = environment.apiUrl.includes('ms-gateway-latest');
+  private readonly brand = getBrand();
+  isMerruic = this.brand === 'merruic';
+  isVma = this.brand === 'vma';
   nombreCliente = '';
   menuAbierto = false;
 
@@ -72,12 +74,10 @@ export class PortalMenuComponent implements OnInit {
   }
 
   get nombreEmpresa(): string {
-    return this.empresaData?.nombreComercial || (this.isMerruic ? 'MERRUIC' : 'Inmobiliaria Ivan');
+    return this.empresaData?.nombreComercial || brandFallback(this.brand).nombre;
   }
 
   get logoBranding(): string {
-    const ivanFallback = 'https://res.cloudinary.com/dlgqaifrk/image/upload/f_auto,q_auto,w_200/v1773725974/logogrande_rfvxhu.png';
-    const merruicFallback = 'https://res.cloudinary.com/dlgqaifrk/image/upload/f_auto,q_auto/v1785274320/ChatGPT%20Image%2028%20jul%202026%2C%2003_48_23%20p.m._1785274320104.png';
-    return this.empresaData?.logoSmallUrl || this.empresaData?.logoUrl || (this.isMerruic ? merruicFallback : ivanFallback);
+    return this.empresaData?.logoSmallUrl || this.empresaData?.logoUrl || brandFallback(this.brand).small;
   }
 }

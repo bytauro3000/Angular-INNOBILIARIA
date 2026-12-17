@@ -1,7 +1,7 @@
 import { GrupoLetras } from './grupo-letras.dto';
  
 export interface GenerarLetrasRequest {
-  idDistrito: number;
+  idDistrito: number | null;
   fechaGiro: string;
   fechaVencimientoInicial: string;
   importe: string;
