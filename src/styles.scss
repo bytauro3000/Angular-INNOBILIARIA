@@ -962,26 +962,18 @@ body.dark-mode .floating-search-btn {
 }
 
 /* VMA: encabezados de tablas alineados con el menu negro/fucsia */
-body.brand-vma.brand-vma table thead,
-body.brand-vma.brand-vma table thead tr {
+body.brand-vma.brand-vma.brand-vma table thead,
+body.brand-vma.brand-vma.brand-vma table thead tr,
+body.brand-vma.brand-vma.brand-vma table thead th,
+body.brand-vma.brand-vma.brand-vma.dark-mode table thead,
+body.brand-vma.brand-vma.brand-vma.dark-mode table thead tr,
+body.brand-vma.brand-vma.brand-vma.dark-mode table thead th {
   background: #0D0D0D !important;
-  border-bottom: 1px solid #FF4FB0 !important;
-}
-
-body.brand-vma.brand-vma table thead th {
-  background: transparent !important;
+  background-image: none !important;
   color: #FFFFFF !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-body.brand-vma.brand-vma.dark-mode table thead,
-body.brand-vma.brand-vma.dark-mode table thead tr {
-  background: #0D0D0D !important;
-  border-bottom-color: #FF4FB0 !important;
-}
-
-body.brand-vma.brand-vma.dark-mode table thead th {
-  color: #FFFFFF !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
 
 /* VMA: botones primarios fucsia accesible + foco visible */
@@ -1099,7 +1091,8 @@ body.brand-vma.dark-mode .btn-back {
 body.brand-vma .contratos-container {
   .page-header {
     background: #0D0D0D !important;
-    border-bottom: 2px solid #FF4FB0;
+    border-bottom: none !important;
+    box-shadow: none !important;
     border-radius: 14px 14px 0 0;
 
     .header-icon { color: #FF4FB0 !important; }
