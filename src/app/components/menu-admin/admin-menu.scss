@@ -706,123 +706,123 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
-// ── VMA · menú admin en grafito espresso + cobre (sin azul) ──
+// ── VMA · menú admin en negro intenso + fucsia ──
 .admin-layout.vma {
   background: #f7f3ec;
 
   .main-content { background: #f7f3ec; }
 
-  .sidebar-overlay { background: rgba(28, 23, 19, 0.72); }
+  .sidebar-overlay { background: rgba(0, 0, 0, 0.74); }
 
   .sidebar {
     background:
-      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(196, 106, 36, 0.13), transparent 60%),
-      linear-gradient(180deg, #1c1713 0%, #2e2219 100%);
-    box-shadow: 4px 0 32px rgba(28, 23, 19, 0.24);
+      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 46, 147, 0.12), transparent 60%),
+      linear-gradient(180deg, #08080A 0%, #141416 100%);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35);
 
-    &::after { background: linear-gradient(180deg, transparent, rgba(196, 106, 36, 0.35), transparent); }
+    &::after { background: linear-gradient(180deg, transparent, rgba(255, 46, 147, 0.5), transparent); }
   }
 
   .sidebar-header {
-    border-bottom-color: rgba(255, 255, 255, 0.07);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
 
-    &::after { background: linear-gradient(90deg, transparent, #c46a24, transparent); opacity: 0.5; }
+    &::after { background: linear-gradient(90deg, transparent, #FF2E93, transparent); opacity: 0.85; }
 
     .escudo-img {
-      background: rgba(247, 243, 236, 0.94);
-      box-shadow: 0 2px 10px rgba(196, 106, 36, 0.22);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(255, 46, 147, 0.28);
     }
 
-    .header-text h3 { color: #f7f3ec; }
-    .header-text .header-subtitle { color: #e7b48a; }
+    .header-text h3 { color: #FAFAFA; }
+    .header-text .header-subtitle { color: #FF2E93; }
 
     .toggle-btn {
-      color: #cdbfae;
+      color: #C9C9CE;
       border-color: rgba(255, 255, 255, 0.1);
-      &:hover { background: rgba(255, 255, 255, 0.05); color: #e7b48a; border-color: rgba(231, 180, 138, 0.4); }
+      &:hover { background: rgba(255, 46, 147, 0.12); color: #FF5CB0; border-color: rgba(255, 46, 147, 0.45); }
     }
   }
 
   .nav-item > a {
-    color: #d8ccbc;
+    color: #D6D6DB;
 
-    .nav-icon { color: #a89480; }
-    .nav-indicator { background: linear-gradient(180deg, #c46a24, #e7b48a); }
-    .nav-arrow { color: #a89480; }
+    .nav-icon { color: #8E8E93; }
+    .nav-indicator { background: linear-gradient(180deg, #FF2E93, #FF7AC4); }
+    .nav-arrow { color: #8E8E93; }
 
     &:hover {
-      background: rgba(196, 106, 36, 0.13);
-      color: #f7f3ec;
-      .nav-icon { color: #e7b48a; }
+      background: rgba(255, 46, 147, 0.12);
+      color: #FFFFFF;
+      .nav-icon { color: #FF5CB0; }
     }
 
     &.active {
-      background: linear-gradient(90deg, rgba(196, 106, 36, 0.24), transparent);
-      color: #f7f3ec;
-      .nav-icon { color: #e7b48a; filter: none; }
-      .nav-arrow { color: #e7b48a; }
+      background: linear-gradient(90deg, rgba(255, 46, 147, 0.22), transparent);
+      color: #FFFFFF;
+      .nav-icon { color: #FF2E93; filter: none; }
+      .nav-arrow { color: #FF2E93; }
     }
   }
 
   .nav-item.has-submenu .submenu {
-    border-left-color: rgba(196, 106, 36, 0.3);
+    border-left-color: rgba(255, 46, 147, 0.35);
 
     li a {
-      color: #cdbfae;
-      .submenu-icon { color: #a89480; }
-      &:hover { color: #f7f3ec; background: rgba(196, 106, 36, 0.12); .submenu-icon { color: #e7b48a; } }
-      &.active { color: #e7b48a; background: rgba(196, 106, 36, 0.18); .submenu-icon { color: #e7b48a; } }
+      color: #C9C9CE;
+      .submenu-icon { color: #8E8E93; }
+      &:hover { color: #FFFFFF; background: rgba(255, 46, 147, 0.12); .submenu-icon { color: #FF5CB0; } }
+      &.active { color: #FF5CB0; background: rgba(255, 46, 147, 0.18); .submenu-icon { color: #FF2E93; } }
     }
   }
 
-  .nav-item.has-submenu.open > a .nav-arrow { color: #e7b48a; }
+  .nav-item.has-submenu.open > a .nav-arrow { color: #FF2E93; }
 
   .theme-toggle {
-    color: #a89480;
-    &:hover { color: #f7f3ec; background: rgba(196, 106, 36, 0.12); }
-    &.active { color: #e7b48a; text-shadow: none; }
+    color: #8E8E93;
+    &:hover { color: #FFFFFF; background: rgba(255, 46, 147, 0.12); }
+    &.active { color: #FF5CB0; text-shadow: none; }
   }
 
   .sidebar-footer {
-    border-top-color: rgba(255, 255, 255, 0.07);
+    border-top-color: rgba(255, 255, 255, 0.08);
 
     .user-card {
       background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.08);
     }
 
     .user-avatar {
-      background: linear-gradient(135deg, #c46a24 0%, #e7b48a 100%);
-      color: #1c1713;
-      box-shadow: 0 2px 8px rgba(196, 106, 36, 0.3);
+      background: linear-gradient(135deg, #FF2E93 0%, #FF7AC4 100%);
+      color: #0A0A0C;
+      box-shadow: 0 2px 8px rgba(255, 46, 147, 0.35);
     }
 
-    .user-info .user-name { color: #f7f3ec; }
-    .user-info .user-role { color: #e7b48a; }
+    .user-info .user-name { color: #FAFAFA; }
+    .user-info .user-role { color: #FF2E93; }
   }
 
   .admin-layout.colapsado .nav-item.has-submenu .submenu {
-    background: #2a1f17;
-    border-color: rgba(255, 255, 255, 0.07);
+    background: #121214;
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
   .nav-item > a[data-tooltip]::before,
   .btn-logout[data-tooltip]::before {
-    background: #1c1713;
-    color: #f7f3ec;
+    background: #0A0A0C;
+    color: #FAFAFA;
   }
 
   .mobile-toggle {
-    background: #1c1713;
-    border-color: rgba(231, 180, 138, 0.28);
-    color: #f7f3ec;
-    box-shadow: 0 4px 16px rgba(28, 23, 19, 0.35);
-    &:hover { background: #2e2219; }
-    &.is-open { background: #c46a24; color: #ffffff; }
+    background: #08080A;
+    border-color: rgba(255, 46, 147, 0.4);
+    color: #FAFAFA;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    &:hover { background: #141416; }
+    &.is-open { background: #FF2E93; color: #0A0A0C; }
   }
 }
 
 :host-context(body.dark-mode) .admin-layout.vma {
-  background: #17120e;
-  .main-content { background: #17120e; }
+  background: #0B0B0D;
+  .main-content { background: #0B0B0D; }
 }
