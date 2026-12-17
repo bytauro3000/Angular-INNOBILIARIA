@@ -1095,3 +1095,191 @@ body.brand-vma.dark-mode .btn-back {
   }
 }
 
+/* VMA: formularios de contrato (insertar / editar) */
+body.brand-vma .contratos-container {
+  .page-header {
+    background: #0D0D0D !important;
+    border-bottom: 2px solid #FF4FB0;
+    border-radius: 14px 14px 0 0;
+
+    .header-icon { color: #FF4FB0 !important; }
+    .header-left h2 { color: #FFFFFF; }
+    .header-left .contrato-id { color: rgba(255, 255, 255, 0.65); }
+
+    .header-badge.badge-financiado {
+      background: rgba(255, 79, 176, 0.18) !important;
+      color: #FFD1E8 !important;
+      border-color: rgba(255, 79, 176, 0.4) !important;
+    }
+    .header-badge.badge-contado {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #FFE4EF !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+    }
+  }
+
+  .form-wrapper {
+    background: #FFFFFF;
+    border-color: #E8DEE2;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 10px 30px rgba(13, 13, 13, 0.07);
+  }
+
+  .form-section { border-top-color: #EFE6EA; }
+  .form-section.finance-card {
+    background: #FDF4F8 !important;
+    border-color: rgba(194, 24, 91, 0.2) !important;
+  }
+
+  .section-title {
+    color: #0D0D0D;
+    border-left: 3px solid #FF4FB0;
+    padding-left: 9px;
+
+    i { color: #C2185B !important; }
+  }
+
+  .form-group label {
+    color: #0D0D0D;
+    i { color: #C2185B; }
+  }
+
+  .form-group input,
+  .form-group select,
+  .custom-select-input,
+  .obs-textarea {
+    background: #FAF8F9 !important;
+    border-color: #E3D8DD !important;
+    color: #111827 !important;
+
+    &:focus {
+      border-color: #C2185B !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 0 0 3px rgba(255, 79, 176, 0.16) !important;
+    }
+  }
+
+  .custom-select-list {
+    border-color: #E3D8DD;
+    box-shadow: 0 10px 24px rgba(13, 13, 13, 0.12);
+
+    li:hover { background: #FCE4EC !important; color: #C2185B !important; }
+  }
+
+  .selected-items-list .item-tag {
+    background: #FCE4EC !important;
+    border-color: rgba(194, 24, 91, 0.2) !important;
+    color: #0D0D0D;
+
+    &.lote-tag {
+      background: #FDF2F7 !important;
+      border-color: rgba(194, 24, 91, 0.2) !important;
+    }
+
+    .lote-precio { color: #C2185B !important; }
+  }
+
+  .cuota-display {
+    background: #FDF2F7 !important;
+    border-color: rgba(194, 24, 91, 0.22) !important;
+    .cuota-valor { color: #C2185B !important; }
+  }
+
+  .resumen-financiero {
+    background: #0D0D0D !important;
+    border-left: 3px solid #FF4FB0;
+  }
+  .resumen-financiero .resumen-valor.accent { color: #FF7AC4 !important; }
+
+  .form-actions,
+  .confirm-actions,
+  .pago-inicial-modal-footer {
+    border-top-color: #EFE6EA;
+
+    .btn-save {
+      background: #C2185B !important;
+      border-color: #C2185B !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.25) !important;
+
+      &:hover:not(:disabled) {
+        background: #A3154C !important;
+        border-color: #A3154C !important;
+        box-shadow: 0 6px 16px rgba(194, 24, 91, 0.3) !important;
+      }
+    }
+
+    .btn-cancel {
+      background: transparent !important;
+      color: #0D0D0D !important;
+      border: 1.5px solid #D8CDD2 !important;
+
+      &:hover {
+        background: #FCE4EC !important;
+        border-color: #C2185B !important;
+        color: #C2185B !important;
+      }
+    }
+  }
+
+  .confirm-modal,
+  .pago-inicial-modal { box-shadow: 0 20px 60px rgba(13, 13, 13, 0.25); }
+
+  .confirm-icon {
+    background: #FCE4EC !important;
+    i { color: #C2185B !important; }
+  }
+
+  .pago-inicial-modal-header {
+    background: #0D0D0D !important;
+    border-bottom: 2px solid #FF4FB0;
+    border-radius: 16px 16px 0 0;
+
+    .pago-inicial-modal-icon {
+      background: rgba(255, 79, 176, 0.18) !important;
+      i { color: #FF7AC4 !important; }
+    }
+    p strong { color: #FF7AC4 !important; }
+  }
+
+  .pago-inicial-modal-footer { border-top-color: #EFE6EA; }
+
+  .banner-transferencia {
+    background: #FDF2F7 !important;
+    border-color: rgba(194, 24, 91, 0.22) !important;
+    border-left-color: #C2185B !important;
+    i { color: #C2185B !important; }
+  }
+
+  .pago-inicial-placeholder {
+    background: #FDF2F7 !important;
+    border-color: rgba(194, 24, 91, 0.35) !important;
+    color: #7A1B45 !important;
+    i { color: #C2185B !important; }
+  }
+
+  .btn-abrir-pago-inicial {
+    background: #C2185B !important;
+    color: #FFFFFF !important;
+    &:hover { background: #A3154C !important; filter: none; }
+  }
+
+  .pago-inicial-resumen {
+    background: #FDF2F7 !important;
+    border-color: rgba(194, 24, 91, 0.22) !important;
+  }
+  .pago-inicial-resumen-header i { color: #C2185B !important; }
+  .pago-inicial-resumen-datos strong { color: #C2185B !important; }
+
+  .btn-editar-pago-inicial {
+    border-color: #C2185B !important;
+    color: #C2185B !important;
+    &:hover { background: #FCE4EC !important; }
+  }
+
+  .label-auto {
+    background: #FCE4EC !important;
+    color: #C2185B !important;
+  }
+}
+
