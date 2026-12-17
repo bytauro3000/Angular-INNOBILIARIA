@@ -1417,3 +1417,72 @@ body.brand-vma .tc-modal-badge {
   i { color: #C2185B !important; }
 }
 
+/* VMA: tarjetas moviles de todas las listas (tablas con data-label) */
+@media (max-width: 768px) {
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) {
+    background: #FFFFFF !important;
+    border: 1px solid #E8DEE2 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(13, 13, 13, 0.06) !important;
+    overflow: hidden;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td {
+    background: #FFFFFF !important;
+    color: #1F2937 !important;
+    border-bottom: 1px solid #F1EAEE !important;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td::before {
+    color: #A3154C !important;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td:first-child {
+    background: #0D0D0D !important;
+    color: #FFFFFF !important;
+    border-bottom: none !important;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td:first-child * {
+    color: #FFFFFF !important;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td:first-child::before {
+    display: none !important;
+  }
+
+  body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) td.acciones-cell::before {
+    color: #A3154C !important;
+  }
+}
+
+/* VMA: botones de accion de las listas */
+body.brand-vma .btn-action.btn-edit,
+body.brand-vma .btn-action.btn-view,
+body.brand-vma .btn-action.btn-print,
+body.brand-vma .btn-action.btn-ver-letras,
+body.brand-vma .btn-action.btn-letras,
+body.brand-vma .btn-action.btn-inscripcion,
+body.brand-vma .btn-action.btn-pdf {
+  color: #C2185B !important;
+  border-color: #C2185B !important;
+
+  &:hover:not(:disabled) {
+    background: #C2185B !important;
+    border-color: #C2185B !important;
+    color: #FFFFFF !important;
+  }
+}
+
+body.brand-vma .btn-action.btn-delete,
+body.brand-vma .btn-action.btn-eliminar {
+  color: #B91C1C !important;
+  border-color: #B91C1C !important;
+
+  &:hover:not(:disabled) {
+    background: #B91C1C !important;
+    border-color: #B91C1C !important;
+    color: #FFFFFF !important;
+  }
+}
+
