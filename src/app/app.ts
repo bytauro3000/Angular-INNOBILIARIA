@@ -7,6 +7,7 @@ import { TokenService } from './auth/token.service';
 import { EmpresaService } from './services/empresa.service';
 import { WebSocketService } from './services/websocket.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { getBrand } from './utils/brand';
 
 
 @Component({
@@ -42,11 +43,20 @@ export class App implements OnInit {
     this.empresaService.obtenerEmpresa().subscribe(e => {
       if (!e) return;
       const nombre = e.nombreComercial || 'Inmobiliaria Ivan';
-      this.titleService.setTitle(nombre + ' - Venta de Lotes');
-      this.metaService.updateTag({ name: 'description', content: e.nombreLegal + ' - Venta de lotes de vivienda con título de propiedad, financiamiento directo y servicios básicos.' });
-      this.metaService.updateTag({ name: 'keywords', content: 'lotes, terrenos, inmobiliaria, venta de lotes, ' + nombre });
-      this.metaService.updateTag({ property: 'og:title', content: nombre + ' - Lotes en Venta' });
-      this.metaService.updateTag({ property: 'og:description', content: 'Venta de lotes de vivienda con título de propiedad. Financiamiento directo.' });
+      const esVma = getBrand() === 'vma';
+      if (esVma) {
+        this.titleService.setTitle(nombre + ' - Programa de Vivienda Los Aries');
+        this.metaService.updateTag({ name: 'description', content: e.nombreLegal + ' - Programa de Vivienda Los Aries: lotes de vivienda con título de propiedad, financiamiento directo y servicios básicos en Los Olivos, Lima.' });
+        this.metaService.updateTag({ name: 'keywords', content: 'Programa de Vivienda Los Aries, lotes Los Olivos, terrenos Lima Norte, ' + nombre });
+        this.metaService.updateTag({ property: 'og:title', content: nombre + ' - Programa de Vivienda Los Aries' });
+        this.metaService.updateTag({ property: 'og:description', content: 'Lotes de vivienda con título de propiedad y financiamiento directo en Los Olivos, Lima.' });
+      } else {
+        this.titleService.setTitle(nombre + ' - Venta de Lotes');
+        this.metaService.updateTag({ name: 'description', content: e.nombreLegal + ' - Venta de lotes de vivienda con título de propiedad, financiamiento directo y servicios básicos.' });
+        this.metaService.updateTag({ name: 'keywords', content: 'lotes, terrenos, inmobiliaria, venta de lotes, ' + nombre });
+        this.metaService.updateTag({ property: 'og:title', content: nombre + ' - Lotes en Venta' });
+        this.metaService.updateTag({ property: 'og:description', content: 'Venta de lotes de vivienda con título de propiedad. Financiamiento directo.' });
+      }
       const favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement;
       if (favicon && (e.logoSmallUrl || e.logoUrl)) favicon.href = e.logoSmallUrl || e.logoUrl;
     });
