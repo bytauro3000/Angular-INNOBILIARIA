@@ -984,3 +984,106 @@ body.brand-vma.brand-vma.dark-mode table thead th {
   color: #FFFFFF !important;
 }
 
+/* VMA: botones primarios fucsia accesible + foco visible */
+body.brand-vma .btn-primary,
+body.brand-vma .btn-save,
+body.brand-vma .btn-guardar,
+body.brand-vma .btn-registrar,
+body.brand-vma .btn-nuevo,
+body.brand-vma .btn-agregar,
+body.brand-vma .btn-buscar,
+body.brand-vma .btn-actualizar,
+body.brand-vma .btn-confirmar,
+body.brand-vma .btn-pagar,
+body.brand-vma .btn-pagar-letra,
+body.brand-vma .btn-pagar-mora,
+body.brand-vma .btn-pagar-multiple,
+body.brand-vma .btn-inscribir,
+body.brand-vma .btn-add-mini,
+body.brand-vma .btn-add-event,
+body.brand-vma .btn-new-event,
+body.brand-vma .btn-agregar-grupo,
+body.brand-vma .btn-desbloquear,
+body.brand-vma .btn-pin,
+body.brand-vma .btn-pin-verify,
+body.brand-vma .btn-login {
+  background: #C2185B !important;
+  border-color: #C2185B !important;
+  color: #FFFFFF !important;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+
+  &:hover:not(:disabled) {
+    background: #A3154C !important;
+    border-color: #A3154C !important;
+  }
+
+  &:active:not(:disabled) {
+    background: #8A1140 !important;
+    border-color: #8A1140 !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FF4FB0;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(255, 79, 176, 0.25);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+body.brand-vma .btn-outline-primary {
+  background: transparent !important;
+  border-color: #C2185B !important;
+  color: #C2185B !important;
+
+  &:hover:not(:disabled) {
+    background: #C2185B !important;
+    color: #FFFFFF !important;
+  }
+}
+
+body.brand-vma .btn-secondary,
+body.brand-vma .btn-outline,
+body.brand-vma .btn-outline-secondary,
+body.brand-vma .btn-cancel,
+body.brand-vma .btn-cancelar,
+body.brand-vma .btn-limpiar,
+body.brand-vma .btn-limpiar-filtros,
+body.brand-vma .btn-back {
+  background: transparent !important;
+  border-color: #0D0D0D !important;
+  color: #0D0D0D !important;
+
+  &:hover:not(:disabled) {
+    background: #0D0D0D !important;
+    color: #FFFFFF !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FF4FB0;
+    outline-offset: 2px;
+  }
+}
+
+body.brand-vma.dark-mode .btn-secondary,
+body.brand-vma.dark-mode .btn-outline,
+body.brand-vma.dark-mode .btn-outline-secondary,
+body.brand-vma.dark-mode .btn-cancel,
+body.brand-vma.dark-mode .btn-cancelar,
+body.brand-vma.dark-mode .btn-limpiar,
+body.brand-vma.dark-mode .btn-limpiar-filtros,
+body.brand-vma.dark-mode .btn-back {
+  background: #141414 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #F5F5F5 !important;
+
+  &:hover:not(:disabled) {
+    background: #FF4FB0 !important;
+    border-color: #FF4FB0 !important;
+    color: #0D0D0D !important;
+  }
+}
+
