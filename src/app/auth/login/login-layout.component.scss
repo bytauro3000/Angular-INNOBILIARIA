@@ -352,35 +352,65 @@ $ease:          cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ============================================== */
-/* VMA OVERRIDES (rojo #FC001C / grafito)         */
+/* VMA OVERRIDES (negro Render #0D0D0D / fucsia)  */
 /* ============================================== */
 .login-vma {
+  .branding-panel {
+    border-bottom: 2px solid #FF4FB0;
+  }
   .branding-bg .branding-overlay {
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.94) 0%, rgba(252, 0, 28, 0.72) 100%);
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.97) 0%, rgba(20, 20, 20, 0.9) 55%, rgba(194, 24, 91, 0.5) 100%);
   }
   .branding-bg .branding-glow {
-    background: radial-gradient(circle, rgba(252, 0, 28, 0.3) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 79, 176, 0.24) 0%, transparent 70%);
   }
-  .branding-features li i { color: #FC001C; }
-  .form-footer p i { color: #FC001C; }
-  .form-mobile-back { color: #FC001C; }
+  .branding-features li i { color: #FF4FB0; }
+  .branding-hero h1 { color: #FFFFFF; }
+  .branding-hero p { color: rgba(255, 255, 255, 0.78); }
+  .branding-footer p { color: rgba(255, 255, 255, 0.55); }
+  .form-panel { background: #F7F3EC; }
+  .form-header h2 { color: #0D0D0D; }
+  .form-footer p i { color: #C2185B; }
+  .form-mobile-back { color: #C2185B; }
   .brand-logo {
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-    background: rgba(255, 255, 255, 0.92);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    background: rgba(255, 255, 255, 0.96);
     padding: 8px 14px;
     border-radius: 14px;
   }
 
   ::ng-deep {
-    .input-icon-modern { color: #FC001C !important; }
-    .form-control-modern:focus { border-color: #FC001C !important; box-shadow: 0 0 0 4px rgba(252, 0, 28, 0.2) !important; }
-    .form-check-input:checked { background-color: #FC001C !important; border-color: #FC001C !important; }
-    .form-check-input:focus { box-shadow: 0 0 0 3px rgba(252, 0, 28, 0.2) !important; border-color: #FC001C !important; }
-    .forgot-password-link { color: #FC001C !important; }
-    .forgot-password-link:hover { color: #1E293B !important; }
-    .btn-login { background: linear-gradient(135deg, #FC001C 0%, #B80015 100%) !important; box-shadow: 0 6px 18px rgba(252, 0, 28, 0.3) !important; }
-    .btn-login:hover:not(:disabled) { box-shadow: 0 10px 24px rgba(252, 0, 28, 0.45) !important; }
-    .eye-icon:hover { color: #FC001C !important; }
+    .input-icon-modern { color: #C2185B !important; }
+    .form-control-modern {
+      background: #FAF8F9 !important;
+      border-color: #E3D8DD !important;
+      color: #111827 !important;
+    }
+    .form-control-modern:focus {
+      background: #FFFFFF !important;
+      border-color: #C2185B !important;
+      box-shadow: 0 0 0 4px rgba(255, 79, 176, 0.18) !important;
+    }
+    .form-check-input:checked { background-color: #C2185B !important; border-color: #C2185B !important; }
+    .form-check-input:focus { box-shadow: 0 0 0 3px rgba(255, 79, 176, 0.2) !important; border-color: #C2185B !important; }
+    .forgot-password-link { color: #C2185B !important; }
+    .forgot-password-link:hover { color: #0D0D0D !important; }
+    .btn-login {
+      background: #C2185B !important;
+      border-color: #C2185B !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 18px rgba(194, 24, 91, 0.28) !important;
+    }
+    .btn-login:hover:not(:disabled) {
+      background: #A3154C !important;
+      border-color: #A3154C !important;
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.38) !important;
+    }
+    .btn-login:focus-visible {
+      outline: 2px solid #FF4FB0;
+      outline-offset: 2px;
+    }
+    .eye-icon:hover { color: #C2185B !important; }
   }
 }
 
