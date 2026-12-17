@@ -716,8 +716,8 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
 
   .sidebar {
     background:
-      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 46, 147, 0.12), transparent 60%),
-      linear-gradient(180deg, #08080A 0%, #141416 100%);
+      radial-gradient(ellipse 600px 300px at 0% 30%, rgba(255, 46, 147, 0.1), transparent 60%),
+      #0D0D0D;
     box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35);
 
     &::after { background: linear-gradient(180deg, transparent, rgba(255, 46, 147, 0.5), transparent); }
@@ -802,27 +802,27 @@ $ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .admin-layout.colapsado .nav-item.has-submenu .submenu {
-    background: #121214;
+    background: #141414;
     border-color: rgba(255, 255, 255, 0.08);
   }
 
   .nav-item > a[data-tooltip]::before,
   .btn-logout[data-tooltip]::before {
-    background: #0A0A0C;
+    background: #141414;
     color: #FAFAFA;
   }
 
   .mobile-toggle {
-    background: #08080A;
+    background: #0D0D0D;
     border-color: rgba(255, 46, 147, 0.4);
     color: #FAFAFA;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-    &:hover { background: #141416; }
-    &.is-open { background: #FF2E93; color: #0A0A0C; }
+    &:hover { background: #141414; }
+    &.is-open { background: #FF2E93; color: #0D0D0D; }
   }
 }
 
 :host-context(body.dark-mode) .admin-layout.vma {
-  background: #0B0B0D;
-  .main-content { background: #0B0B0D; }
+  background: #0D0D0D;
+  .main-content { background: #0D0D0D; }
 }
