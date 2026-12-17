@@ -1010,22 +1010,26 @@ body.brand-vma .btn-login {
   background: #C2185B !important;
   border-color: #C2185B !important;
   color: #FFFFFF !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 
   &:hover:not(:disabled) {
     background: #A3154C !important;
     border-color: #A3154C !important;
+    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.28) !important;
   }
 
   &:active:not(:disabled) {
     background: #8A1140 !important;
     border-color: #8A1140 !important;
+    box-shadow: none !important;
   }
 
   &:focus-visible {
     outline: 2px solid #FF4FB0;
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(255, 79, 176, 0.25);
+    box-shadow: 0 0 0 4px rgba(255, 79, 176, 0.25) !important;
   }
 
   &:disabled {
@@ -1038,10 +1042,12 @@ body.brand-vma .btn-outline-primary {
   background: transparent !important;
   border-color: #C2185B !important;
   color: #C2185B !important;
+  box-shadow: none !important;
 
   &:hover:not(:disabled) {
     background: #C2185B !important;
     color: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.22) !important;
   }
 }
 
@@ -1056,10 +1062,12 @@ body.brand-vma .btn-back {
   background: transparent !important;
   border-color: #0D0D0D !important;
   color: #0D0D0D !important;
+  box-shadow: none !important;
 
   &:hover:not(:disabled) {
     background: #0D0D0D !important;
     color: #FFFFFF !important;
+    box-shadow: none !important;
   }
 
   &:focus-visible {
