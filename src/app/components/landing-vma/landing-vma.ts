@@ -152,29 +152,17 @@ export class LandingVmaComponent implements OnInit, AfterViewInit, OnDestroy {
 
     requestAnimationFrame(() => {
       const root = this.host.nativeElement;
-      const heroImg = root.querySelector<HTMLElement>('.hero-bg img');
-      if (heroImg) {
-        const st = gsap.fromTo(
-          heroImg,
-          { scale: 1.08, yPercent: 0 },
-          {
-            scale: 1.24,
-            yPercent: 10,
-            ease: 'none',
-            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-          }
-        ).scrollTrigger;
-        if (st) this.scrollTriggers.push(st);
-      }
 
-      gsap.from('.hero-content > *', {
-        opacity: 0,
-        y: 28,
-        stagger: 0.11,
-        duration: 0.85,
-        ease: 'power3.out',
-        delay: 0.15,
-      });
+      const heroBanner = root.querySelector<HTMLElement>('.hero-banner-link');
+      if (heroBanner) {
+        gsap.from(heroBanner, {
+          opacity: 0,
+          y: 24,
+          duration: 0.85,
+          ease: 'power3.out',
+          delay: 0.1,
+        });
+      }
 
       root.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
         const st = gsap.from(el, {

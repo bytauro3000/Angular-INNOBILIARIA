@@ -42,53 +42,10 @@
 </nav>
 
 <!-- HERO -->
-<section id="inicio" class="hero">
-  <div class="hero-bg">
-    <img
-      src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80&auto=format&fit=crop"
-      alt="Programa de Vivienda Los Aries en Los Olivos"
-      loading="eager"
-    />
-    <div class="hero-overlay"></div>
-  </div>
-
-  <div class="container hero-content">
-    <span class="hero-badge">
-      <i class="fas fa-location-arrow"></i> Los Olivos, Lima · Programa de Vivienda Los Aries
-    </span>
-    <h1>
-      Tu próximo terreno en
-      <span class="hero-highlight">Los Olivos</span>
-    </h1>
-    <p class="hero-subtitle">
-      {{ nombreComercial }} te presenta su proyecto Programa de Vivienda Los Aries:
-      lotes de vivienda con título de propiedad, financiamiento directo y una
-      ubicación estratégica en Lima Norte.
-    </p>
-    <div class="hero-cta-group">
-      <a href="#proyecto" (click)="scrollA('proyecto', $event)" class="btn btn-primary">
-        Conocer el proyecto <i class="fas fa-arrow-right"></i>
-      </a>
-      <a [attr.href]="whatsappUrl || null" target="_blank" rel="noopener"
-         class="btn btn-whatsapp" *ngIf="whatsappUrl">
-        <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-strip">
-    <div class="container hero-strip-inner">
-      <div class="strip-item"><i class="fas fa-file-contract"></i><span>Título de propiedad</span></div>
-      <div class="strip-item"><i class="fas fa-hand-holding-usd"></i><span>Financiamiento directo</span></div>
-      <div class="strip-item"><i class="fas fa-map-marker-alt"></i><span>Los Olivos, Lima</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- BANNER PROMOCIONAL -->
-<section class="banner-promo" aria-label="Promoción Programa de Vivienda Los Aries">
+<section id="inicio" class="hero hero-banner">
   <div class="container">
-    <a href="#contacto" (click)="scrollA('contacto', $event)" class="banner-promo-link">
+    <a href="#contacto" (click)="scrollA('contacto', $event)" class="hero-banner-link"
+       aria-label="Contáctanos - Programa de Vivienda Los Aries">
       <picture>
         <source
           type="image/avif"
@@ -113,7 +70,8 @@
           width="2048"
           height="768"
           alt="Terrenos en venta - Inmobiliaria & Inversiones VMA - Programa de Vivienda Los Aries"
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
           decoding="async"
         />
       </picture>
