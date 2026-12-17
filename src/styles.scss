@@ -1276,3 +1276,144 @@ body.brand-vma .contratos-container {
   }
 }
 
+/* VMA: diseno unificado de modales */
+body.brand-vma .modal-overlay,
+body.brand-vma .confirm-overlay,
+body.brand-vma .pin-modal-overlay,
+body.brand-vma .tc-overlay,
+body.brand-vma .voucher-editor-overlay,
+body.brand-vma .mora-overlay,
+body.brand-vma .modal-backdrop {
+  background: rgba(13, 13, 13, 0.62) !important;
+  backdrop-filter: blur(4px);
+}
+
+body.brand-vma .modal-content,
+body.brand-vma .modal-container,
+body.brand-vma .modal-card,
+body.brand-vma .confirm-modal,
+body.brand-vma .pin-modal,
+body.brand-vma .tc-modal,
+body.brand-vma .event-modal,
+body.brand-vma .voucher-editor-modal,
+body.brand-vma .pago-comision-modal,
+body.brand-vma .pago-inicial-modal,
+body.brand-vma .alerta-letras-modal,
+body.brand-vma .modal-busqueda-container {
+  background: #FFFFFF !important;
+  border: 1px solid #E8DEE2 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(13, 13, 13, 0.3) !important;
+  color: #1F2937 !important;
+}
+
+body.brand-vma .modal-header,
+body.brand-vma .pin-modal-header,
+body.brand-vma .tc-modal-header,
+body.brand-vma .pago-inicial-modal-header,
+body.brand-vma [class$="-modal-header"] {
+  background: #0D0D0D !important;
+  color: #FFFFFF !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  h2, h3, h4, h5, .modal-title { color: #FFFFFF !important; }
+  p, .modal-subtitle { color: rgba(255, 255, 255, 0.68) !important; }
+  i { color: #FF4FB0 !important; }
+}
+
+body.brand-vma .modal-body,
+body.brand-vma .pin-modal-body,
+body.brand-vma .tc-modal-body,
+body.brand-vma .pago-inicial-modal-body,
+body.brand-vma .voucher-editor-body,
+body.brand-vma [class$="-modal-body"] {
+  background: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+body.brand-vma .modal-footer,
+body.brand-vma .pin-modal-footer,
+body.brand-vma .tc-modal-footer,
+body.brand-vma .pago-inicial-modal-footer,
+body.brand-vma .confirm-actions,
+body.brand-vma [class$="-modal-footer"] {
+  background: #FAF8F9 !important;
+  border-top: 1px solid #EFE6EA !important;
+  border-radius: 0 0 16px 16px !important;
+
+  .btn-save,
+  .btn-primary,
+  .btn-confirmar { background: #C2185B !important; border-color: #C2185B !important; color: #FFFFFF !important; }
+
+  .btn-cancel,
+  .btn-cancelar,
+  .btn-secondary { background: transparent !important; border-color: #D8CDD2 !important; color: #0D0D0D !important; }
+
+  .btn-eliminar,
+  .btn-delete,
+  .btn-anular,
+  .btn-confirmar-anular,
+  .btn-confirmar-eliminar { background: #B91C1C !important; border-color: #B91C1C !important; color: #FFFFFF !important; }
+}
+
+body.brand-vma .modal-content .modal-body,
+body.brand-vma .modal-content .modal-body p,
+body.brand-vma .modal-content .modal-body label,
+body.brand-vma .confirm-modal p,
+body.brand-vma .confirm-modal h3 { color: #1F2937 !important; }
+
+body.brand-vma .modal-body input,
+body.brand-vma .modal-body select,
+body.brand-vma .modal-body textarea,
+body.brand-vma .pin-modal-body input,
+body.brand-vma .tc-modal-body input {
+  background: #FAF8F9 !important;
+  border-color: #E3D8DD !important;
+  color: #111827 !important;
+  border-radius: 8px;
+
+  &:focus {
+    border-color: #C2185B !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(255, 79, 176, 0.16) !important;
+  }
+}
+
+body.brand-vma .modal-header .btn-close,
+body.brand-vma .modal-close,
+body.brand-vma .btn-close-modal,
+body.brand-vma .modal-busqueda-close,
+body.brand-vma .tc-modal-close {
+  color: rgba(255, 255, 255, 0.8) !important;
+
+  &:hover { color: #FF4FB0 !important; background: rgba(255, 79, 176, 0.14) !important; }
+}
+
+body.brand-vma .modal-header .btn-close {
+  filter: invert(1) grayscale(1) !important;
+  opacity: 0.75;
+}
+
+body.brand-vma .modal-tab {
+  color: #6B7280 !important;
+  border-color: transparent !important;
+
+  &.active,
+  &:hover { color: #C2185B !important; border-color: #FF4FB0 !important; }
+}
+
+body.brand-vma .modal-busqueda-input,
+body.brand-vma .modal-input-icon {
+  color: #C2185B !important;
+}
+
+body.brand-vma .confirm-icon,
+body.brand-vma .pago-inicial-modal-icon,
+body.brand-vma .tc-modal-badge {
+  background: #FCE4EC !important;
+  color: #C2185B !important;
+  i { color: #C2185B !important; }
+}
+
