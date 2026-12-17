@@ -5,6 +5,7 @@ import { LogoutService } from '../../auth/logout.service';
 import { ThemeService } from '../../services/theme.service';
 import { EmpresaService } from '../../services/empresa.service';
 import { EmpresaPublic } from '../../models/empresa.model';
+import { getBrand } from '../../utils/brand';
 
 @Component({
   selector: 'app-admin-menu',
@@ -20,6 +21,7 @@ export class AdminMenuComponent implements OnInit {
   mobileAbierto = false;
   isMobile = false;
   empresaData: EmpresaPublic | null = null;
+  isVma = getBrand() === 'vma';
 
   private readonly STORAGE_KEY = 'admin-sidebar-colapsado';
 
