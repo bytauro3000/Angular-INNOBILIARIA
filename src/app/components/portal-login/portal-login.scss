@@ -121,35 +121,35 @@ $teal: #14b8a6;
   background: linear-gradient(135deg, rgba(11, 42, 59, 0.94), rgba(11, 77, 69, 0.9));
 }
 
-// ── VMA (grafito + rojo #FC001C) ─────────────────────────────────────────────
+// ── VMA (azul ventana + piedra + madera cálida) ──────────────────────────────
 .portal-login-vma .branding-panel .branding-overlay {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(180, 0, 20, 0.9));
+  background: linear-gradient(135deg, rgba(22, 33, 46, 0.96), rgba(62, 80, 104, 0.9));
 }
 
 .portal-login-vma .branding-panel .branding-features li i {
-  color: #FECACA;
+  color: #E7B48A;
 }
 
 .portal-login.portal-login-vma .form-panel {
-  background: #fdf5f5;
+  background: #f7f3ec;
 
   .form-wrapper {
-    border-top: 4px solid #FC001C;
+    border-top: 4px solid #b45817;
   }
 }
 
 .portal-login-vma .form-hint {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #7f1d1d;
+  background: #f7f1e8;
+  border-color: #e4d5c4;
+  color: #6b4a2a;
 
   i {
-    color: #FC001C;
+    color: #b45817;
   }
 }
 
 .portal-login-vma .portal-loading .spinner {
-  border-top-color: #FC001C;
+  border-top-color: #b45817;
 }
 
 // ── Panel del formulario ─────────────────────────────────────────────────────

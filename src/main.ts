@@ -16,7 +16,7 @@ import { getBrand } from './app/utils/brand';
 const themeColors: Record<string, string> = {
   ivan: '#20291F',
   merruic: '#0B2A3B',
-  vma: '#FC001C',
+  vma: '#16212E',
 };
 document
   .querySelector('meta[name="theme-color"]')

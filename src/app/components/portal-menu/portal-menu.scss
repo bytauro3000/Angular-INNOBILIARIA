@@ -76,25 +76,26 @@
   --p-badge-ok-fg: #115e59;
 }
 
-// ── Marca VMA (rojo #FC001C / grafito) ──────────────────────────────────────
+// ── Marca VMA (azul ventana / piedra / madera) ──────────────────────────────
 .portal-layout.marca-vma {
-  --p-bg: #f7f3f3;
-  --p-glow-1: rgba(252, 0, 28, 0.06);
-  --p-glow-2: rgba(30, 41, 59, 0.05);
-  --p-border-soft: rgba(252, 0, 28, 0.14);
-  --p-primary: #D90416;
-  --p-primary-strong: #FC001C;
-  --p-accent-soft: rgba(252, 0, 28, 0.12);
-  --p-ok: #15803d;
+  --p-bg: #f7f3ec;
+  --p-glow-1: rgba(180, 88, 23, 0.07);
+  --p-glow-2: rgba(62, 80, 104, 0.06);
+  --p-border-soft: rgba(180, 88, 23, 0.15);
+  --p-primary: #3e5068;
+  --p-primary-strong: #243447;
+  --p-accent-soft: rgba(180, 88, 23, 0.12);
+  --p-ok: #2f6b4f;
 }
 
 :host-context(body.dark-mode) .portal-layout.marca-vma {
-  --p-glow-1: rgba(252, 0, 28, 0.12);
-  --p-glow-2: rgba(148, 163, 184, 0.06);
-  --p-primary: #FF4D5E;
-  --p-primary-strong: #FC001C;
-  --p-on-primary: #2A0207;
-  --p-accent-soft: rgba(255, 77, 94, 0.16);
+  --p-bg: #101a26;
+  --p-glow-1: rgba(231, 180, 138, 0.1);
+  --p-glow-2: rgba(94, 113, 137, 0.08);
+  --p-primary: #e7b48a;
+  --p-primary-strong: #f3c9a5;
+  --p-on-primary: #2a1a0c;
+  --p-accent-soft: rgba(231, 180, 138, 0.16);
 }
 
 // ── Modo oscuro ──────────────────────────────────────────────────────────────
