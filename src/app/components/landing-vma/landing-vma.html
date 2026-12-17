@@ -85,6 +85,42 @@
   </div>
 </section>
 
+<!-- BANNER PROMOCIONAL -->
+<section class="banner-promo" aria-label="Promoción Programa de Vivienda Los Aries">
+  <div class="container">
+    <a href="#contacto" (click)="scrollA('contacto', $event)" class="banner-promo-link">
+      <picture>
+        <source
+          type="image/avif"
+          sizes="(max-width: 1228px) 100vw, 1180px"
+          srcset="
+            /img/vma/banner-landing-800.avif 800w,
+            /img/vma/banner-landing-1280.avif 1280w,
+            /img/vma/banner-landing-1920.avif 1920w
+          "
+        />
+        <source
+          type="image/webp"
+          sizes="(max-width: 1228px) 100vw, 1180px"
+          srcset="
+            /img/vma/banner-landing-800.webp 800w,
+            /img/vma/banner-landing-1280.webp 1280w,
+            /img/vma/banner-landing-1920.webp 1920w
+          "
+        />
+        <img
+          src="/img/vma/banner-landing-1280.webp"
+          width="2048"
+          height="768"
+          alt="Terrenos en venta - Inmobiliaria & Inversiones VMA - Programa de Vivienda Los Aries"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </a>
+  </div>
+</section>
+
 <!-- PROYECTO -->
 <section id="proyecto" class="section proyecto-section">
   <div class="container">
