@@ -18,9 +18,11 @@ const themeColors: Record<string, string> = {
   merruic: '#0B2A3B',
   vma: '#FC001C',
 };
+const brand = getBrand();
+document.body.classList.add(`brand-${brand}`);
 document
   .querySelector('meta[name="theme-color"]')
-  ?.setAttribute('content', themeColors[getBrand()] || themeColors['ivan']);
+  ?.setAttribute('content', themeColors[brand] || themeColors['ivan']);
 
 bootstrapApplication(App, appConfig)
   .catch((err) => console.error(err));
