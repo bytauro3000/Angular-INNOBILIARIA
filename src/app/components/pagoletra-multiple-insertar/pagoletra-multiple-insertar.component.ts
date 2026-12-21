@@ -115,6 +115,25 @@ export class PagoletraMultipleInsertarComponent implements OnInit, AfterViewInit
 
   private cargarTipoComprobanteSugerido(): void {
     if (!this.contrato?.idContrato) return;
+    this.pagoService.obtenerSugerenciaPagoContrato(this.contrato.idContrato).subscribe({
+      next: (sugerencia) => {
+        if (!sugerencia) return;
+        this.maximaLetraPagada = sugerencia.maximaLetraPagada ?? 0;
+        if (sugerencia.tipoComprobante) {
+          this.datosComunes.tipoComprobante = sugerencia.tipoComprobante as TipoComprobante;
+          if (sugerencia.numeroComprobante) {
+            this.numeroComprobantePreview = sugerencia.numeroComprobante;
+          } else {
+            this.onTipoComprobanteChange();
+          }
+        }
+      },
+      error: () => this.cargarTipoComprobanteSugeridoLegacy()
+    });
+  }
+
+  private cargarTipoComprobanteSugeridoLegacy(): void {
+    if (!this.contrato?.idContrato) return;
     this.pagoService.listarPorContrato(this.contrato.idContrato).subscribe({
       next: (pagos) => {
         if (!pagos || pagos.length === 0) return;

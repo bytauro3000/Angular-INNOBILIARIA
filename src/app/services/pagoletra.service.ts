@@ -7,6 +7,12 @@ import { PagosMultiplesRequest } from '../dto/pagosmultiplesrequest.dto';
 import { environment } from '../../environments/environment';
 import { TipoComprobante } from '../enums/tipocomprobante';
 
+export interface SugerenciaPagoContrato {
+  tipoComprobante: TipoComprobante | string | null;
+  numeroComprobante: string | null;
+  maximaLetraPagada: number | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PagoLetraService {
 
@@ -17,6 +23,10 @@ export class PagoLetraService {
 
   listarPorContrato(idContrato: number): Observable<PagoLetraResponse[]> {
     return this.http.get<PagoLetraResponse[]>(`${this.apiUrl}/contrato/${idContrato}`);
+  }
+
+  obtenerSugerenciaPagoContrato(idContrato: number): Observable<SugerenciaPagoContrato> {
+    return this.http.get<SugerenciaPagoContrato>(`${this.apiUrl}/contrato/${idContrato}/sugerencia`);
   }
 
   listarPorLetra(idLetra: number): Observable<PagoLetraResponse[]> {
