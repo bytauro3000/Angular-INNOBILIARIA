@@ -6,8 +6,8 @@ import { environment } from '../../environments/environment';
 export interface TipoCambioResponse {
   oficial:  number;
   empresa:  number;
-  compra:   number;  // oficial + 0.0206 — cliente trae soles, compra dólares
-  venta:    number;  // oficial - 0.0054 — cliente trae dólares, vende a la empresa
+  compra:   number;
+  venta:    number;
   respaldo: number;
 }
 
