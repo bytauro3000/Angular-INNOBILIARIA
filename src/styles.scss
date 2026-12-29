@@ -1484,6 +1484,77 @@ body.brand-vma .tc-modal-badge {
   i { color: #C2185B !important; }
 }
 
+/* VMA: modal de tipo de cambio sobre fondo claro */
+body.brand-vma .tc-modal {
+  width: min(360px, calc(100vw - 24px));
+}
+
+body.brand-vma .tc-modal-body {
+  padding: 16px;
+}
+
+body.brand-vma .tc-modal-row {
+  align-items: flex-start;
+}
+
+body.brand-vma .tc-modal-left {
+  min-width: 0;
+  gap: 4px;
+}
+
+body.brand-vma .tc-modal-badge {
+  border-color: rgba(194, 24, 91, 0.25) !important;
+}
+
+body.brand-vma .tc-badge-compra {
+  background: #E0F2FE !important;
+  color: #0E7490 !important;
+  border-color: rgba(14, 116, 144, 0.3) !important;
+}
+
+body.brand-vma .tc-badge-venta {
+  background: #FCE4EC !important;
+  color: #C2185B !important;
+  border-color: rgba(194, 24, 91, 0.28) !important;
+}
+
+body.brand-vma .tc-modal-desc {
+  color: #6B7280 !important;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+body.brand-vma .tc-modal-value {
+  color: #111827 !important;
+  font-size: 1rem;
+}
+
+body.brand-vma .tc-modal-compra .tc-modal-value {
+  color: #0E7490 !important;
+}
+
+body.brand-vma .tc-modal-venta .tc-modal-value {
+  color: #C2185B !important;
+}
+
+body.brand-vma .tc-modal-divider {
+  background: #EFE6EA !important;
+  margin: 0 -16px;
+}
+
+body.brand-vma .tc-modal-footer {
+  color: #6B7280 !important;
+  font-size: 0.68rem;
+
+  i {
+    color: #C2185B !important;
+  }
+}
+
+body.brand-vma .tc-modal-loading .skel-line {
+  background: #EFE6EA;
+}
+
 /* VMA: tarjetas moviles de todas las listas (tablas con data-label) */
 @media (max-width: 768px) {
   body.brand-vma.brand-vma table tbody tr:not(.loading-row):not(.empty-row):has(td[data-label]) {
