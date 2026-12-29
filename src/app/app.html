@@ -1,1 +1,7 @@
+@if (loadingBar.visible()) {
+  <div class="barra-progreso-carga" aria-hidden="true">
+    <div class="barra-progreso-carga__relleno" [style.width.%]="loadingBar.progress()"></div>
+  </div>
+}
+
 <router-outlet />

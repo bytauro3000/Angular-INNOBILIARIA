@@ -1,10 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
+import { Subscription } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
 import { IdleTimeoutService } from './auth/idle-timeout.service';
 import { TokenRefreshService } from './auth/token-refresh.service';
 import { TokenService } from './auth/token.service';
 import { EmpresaService } from './services/empresa.service';
+import { LoadingBarService } from './services/loading-bar.service';
 import { WebSocketService } from './services/websocket.service';
 import { Title, Meta } from '@angular/platform-browser';
 
@@ -15,7 +24,10 @@ import { Title, Meta } from '@angular/platform-browser';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
+  private readonly router = inject(Router);
+  readonly loadingBar = inject(LoadingBarService);
+  private readonly routerSub: Subscription;
 
   constructor(
     private idleTimeoutService: IdleTimeoutService,
@@ -25,7 +37,23 @@ export class App implements OnInit {
     private metaService: Meta,
     private tokenService: TokenService,
     private wsService: WebSocketService,
-  ) {}
+  ) {
+    this.routerSub = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.loadingBar.navigationStart();
+      } else if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError
+      ) {
+        this.loadingBar.navigationEnd();
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.routerSub.unsubscribe();
+  }
 
   ngOnInit(): void {
     this.idleTimeoutService.startWatching();
