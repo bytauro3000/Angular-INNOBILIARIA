@@ -1276,6 +1276,35 @@ body.brand-vma .contratos-container {
   }
 }
 
+body.brand-vma .tc-fab {
+  background: #0D0D0D;
+  border: 2px solid #FF4FB0;
+  box-shadow: 0 4px 20px rgba(181, 72, 118, 0.32);
+
+  i {
+    color: #FF4FB0;
+  }
+
+  .tc-fab-tooltip {
+    background: #141414;
+    color: #FFF4F8;
+    border: 1px solid #FF4FB0;
+  }
+
+  &:hover {
+    box-shadow: 0 8px 28px rgba(181, 72, 118, 0.45);
+  }
+
+  &.tc-fab--cargando {
+    animation: vma-fab-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes vma-fab-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(181, 72, 118, 0.32); }
+  50%       { box-shadow: 0 4px 28px rgba(255, 79, 176, 0.65); }
+}
+
 /* VMA: diseno unificado de modales */
 body.brand-vma .modal-overlay,
 body.brand-vma .confirm-overlay,
