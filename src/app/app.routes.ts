@@ -2,6 +2,14 @@ import { Routes } from '@angular/router';
 import { authGuard } from './auth/auth.guard';
 import { roleGuard } from './auth/role.guard';
 import { portalGuard } from './auth/portal.guard';
+import {
+  adminDashboardResolver,
+  empresaResolver,
+  seleccionMenuResolver,
+  secretariaDashboardResolver,
+  secretariaMenuResolver,
+  vendedorDashboardResolver,
+} from './resolvers/dashboard.resolver';
 
 /**
  * Rutas con lazy loading (loadComponent).
@@ -33,6 +41,7 @@ export const routes: Routes = [
     path: 'seleccion-menu',
     loadComponent: () => import('./components/seleccion-menu/seleccion-menu.component').then(m => m.SeleccionMenuComponent),
     canActivate: [authGuard, roleGuard],
+    resolve: { menu: seleccionMenuResolver },
     data: { roles: ['ROLE_SOPORTE'] }
   },
 
@@ -41,9 +50,10 @@ export const routes: Routes = [
     path: 'secretaria-menu',
     loadComponent: () => import('./components/menu-secretaria/secretaria-menu.component').then(m => m.SecretariaMenuComponent),
     canActivate: [authGuard, roleGuard],
+    resolve: { menu: secretariaMenuResolver },
     data: { roles: ['ROLE_SECRETARIA', 'ROLE_SOPORTE'] },
     children: [
-      { path: '', loadComponent: () => import('./components/secretaria-dashboard/secretaria-dashboard').then(m => m.SecretariaDashboard) },
+      { path: '', loadComponent: () => import('./components/secretaria-dashboard/secretaria-dashboard').then(m => m.SecretariaDashboard), resolve: { dashboard: secretariaDashboardResolver } },
 
       // Clientes
       { path: 'clientes', loadComponent: () => import('./components/cliente-listar/cliente-listar.component').then(m => m.ClientesComponent) },
@@ -110,6 +120,7 @@ export const routes: Routes = [
     path: 'soporte-menu',
     loadComponent: () => import('./components/menu-soporte/soporte-menu.component').then(m => m.SoporteMenuComponent),
     canActivate: [authGuard, roleGuard],
+    resolve: { menu: empresaResolver },
     data: { roles: ['ROLE_SOPORTE'] },
     children: [
       { path: '', loadComponent: () => import('./components/gestion-empresa/gestion-empresa.component').then(m => m.GestionEmpresaComponent) }
@@ -121,10 +132,11 @@ export const routes: Routes = [
     path: 'admin-menu',
     loadComponent: () => import('./components/menu-admin/admin-menu.component').then(m => m.AdminMenuComponent),
     canActivate: [authGuard, roleGuard],
+    resolve: { menu: empresaResolver },
     data: { roles: ['ROLE_ADMINISTRADOR'] },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', loadComponent: () => import('./components/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent) },
+      { path: 'dashboard', loadComponent: () => import('./components/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent), resolve: { dashboard: adminDashboardResolver } },
       { path: 'gestion-usuarios', loadComponent: () => import('./components/admin-gestion-usuarios/admin-gestion-usuarios.component').then(m => m.AdminGestionUsuariosComponent) },
       { path: 'sesiones', loadComponent: () => import('./components/admin-sesiones/admin-sesiones.component').then(m => m.AdminSesionesComponent) },
       { path: 'anulaciones/letras', loadComponent: () => import('./components/admin-anulaciones-letras/admin-anulaciones-letras.component').then(m => m.AdminAnulacionesLetrasComponent) },
@@ -140,9 +152,10 @@ export const routes: Routes = [
     path: 'vendedor-menu',
     loadComponent: () => import('./components/menu-vendedor/vendedor-menu.component').then(m => m.VendedorMenuComponent),
     canActivate: [authGuard, roleGuard],
+    resolve: { menu: empresaResolver },
     data: { roles: ['ROLE_VENDEDOR'] },
     children: [
-      { path: '', loadComponent: () => import('./components/vendedor-panel-lotes/vendedor-panel-lotes.component').then(m => m.VendedorPanelLotesComponent) },
+      { path: '', loadComponent: () => import('./components/vendedor-panel-lotes/vendedor-panel-lotes.component').then(m => m.VendedorPanelLotesComponent), resolve: { dashboard: vendedorDashboardResolver } },
       { path: 'mensajeria', loadComponent: () => import('./components/mensajeria/mensajeria.component').then(m => m.MensajeriaComponent) },
       { path: 'separaciones', loadComponent: () => import('./components/separacion-crud/separacion-crud.component').then(m => m.SeparacionComponent), data: { modo: 'mias' } },
       { path: 'separaciones/registrar', loadComponent: () => import('./components/separacion-insert-edit/separacion-insert-edit').then(m => m.SeparacionInsertEdit) },

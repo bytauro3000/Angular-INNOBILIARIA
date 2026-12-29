@@ -15,6 +15,7 @@ import { TokenService } from './auth/token.service';
 import { EmpresaService } from './services/empresa.service';
 import { LoadingBarService } from './services/loading-bar.service';
 import { WebSocketService } from './services/websocket.service';
+import { getBrand } from './utils/brand';
 import { Title, Meta } from '@angular/platform-browser';
 
 
@@ -27,6 +28,7 @@ import { Title, Meta } from '@angular/platform-browser';
 export class App implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   readonly loadingBar = inject(LoadingBarService);
+  readonly brand = getBrand();
   private readonly routerSub: Subscription;
 
   constructor(

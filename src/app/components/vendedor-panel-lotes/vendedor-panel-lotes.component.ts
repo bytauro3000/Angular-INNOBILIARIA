@@ -8,6 +8,8 @@ import { EstadoLote } from '../../enums/estadolote.enum';
 import { Title } from '@angular/platform-browser';
 import { EmpresaService } from '../../services/empresa.service';
 import { EmpresaPublic } from '../../models/empresa.model';
+import { VendedorPanelPrecargaService } from '../../services/vendedor-panel-precarga.service';
+import { Lote } from '../../models/lote.model';
 
 interface LoteVisual {
   idLote: number;
@@ -60,7 +62,8 @@ export class VendedorPanelLotesComponent implements OnInit {
     private loteService: LoteService,
     private cdr: ChangeDetectorRef,
     private titleService: Title,
-    private empresaService: EmpresaService
+    private empresaService: EmpresaService,
+    private vendedorPrecarga: VendedorPanelPrecargaService
   ) {}
 
   ngOnInit(): void {
@@ -68,6 +71,16 @@ export class VendedorPanelLotesComponent implements OnInit {
       this.empresaData = e;
       this.titleService.setTitle('Panel de Lotes | ' + (e?.nombreComercial || 'Inmobiliaria Ivan'));
     });
+
+    const precarga = this.vendedorPrecarga.consumir();
+    if (precarga) {
+      this.programas = precarga.programas;
+      this.programaSeleccionado = precarga.programaSeleccionado;
+      this.programaNombre = precarga.programaNombre;
+      this.aplicarLotes(precarga.lotes);
+      return;
+    }
+
     this.cargarProgramas();
   }
 
@@ -99,45 +112,47 @@ export class VendedorPanelLotesComponent implements OnInit {
     if (!this.programaSeleccionado) return;
     this.cargando = true;
     this.loteService.listarLotesEntidadPorPrograma(this.programaSeleccionado).subscribe({
-      next: (data) => {
-        this.cargando = false;
-        const lotes: LoteVisual[] = data
-          .map(l => ({
-            idLote: l.idLote!,
-            manzana: l.manzana,
-            numeroLote: l.numeroLote,
-            area: l.area,
-            largo1: l.largo1,
-            largo2: l.largo2,
-            ancho1: l.ancho1,
-            ancho2: l.ancho2,
-            precioM2: l.precioM2,
-            estado: l.estado || EstadoLote.Disponible
-          }))
-          .sort((a, b) => {
-            const mz = a.manzana.localeCompare(b.manzana, undefined, { numeric: true });
-            return mz !== 0 ? mz : a.numeroLote.localeCompare(b.numeroLote, undefined, { numeric: true });
-          });
-
-        const gruposMap = new Map<string, LoteVisual[]>();
-        for (const lote of lotes) {
-          if (!gruposMap.has(lote.manzana)) {
-            gruposMap.set(lote.manzana, []);
-          }
-          gruposMap.get(lote.manzana)!.push(lote);
-        }
-
-        this.manzanas = Array.from(gruposMap.entries())
-          .map(([manzana, lotes]) => ({ manzana, lotes }))
-          .sort((a, b) => a.manzana.localeCompare(b.manzana, undefined, { numeric: true }));
-
-        this.cdr.markForCheck();
-      },
+      next: (data) => this.aplicarLotes(data),
       error: (err) => {
         this.cargando = false;
         console.error('Error al cargar lotes:', err);
       }
     });
+  }
+
+  private aplicarLotes(data: Lote[]): void {
+    this.cargando = false;
+    const lotes: LoteVisual[] = data
+      .map(l => ({
+        idLote: l.idLote!,
+        manzana: l.manzana,
+        numeroLote: l.numeroLote,
+        area: l.area,
+        largo1: l.largo1,
+        largo2: l.largo2,
+        ancho1: l.ancho1,
+        ancho2: l.ancho2,
+        precioM2: l.precioM2,
+        estado: l.estado || EstadoLote.Disponible
+      }))
+      .sort((a, b) => {
+        const mz = a.manzana.localeCompare(b.manzana, undefined, { numeric: true });
+        return mz !== 0 ? mz : a.numeroLote.localeCompare(b.numeroLote, undefined, { numeric: true });
+      });
+
+    const gruposMap = new Map<string, LoteVisual[]>();
+    for (const lote of lotes) {
+      if (!gruposMap.has(lote.manzana)) {
+        gruposMap.set(lote.manzana, []);
+      }
+      gruposMap.get(lote.manzana)!.push(lote);
+    }
+
+    this.manzanas = Array.from(gruposMap.entries())
+      .map(([manzana, lotes]) => ({ manzana, lotes }))
+      .sort((a, b) => a.manzana.localeCompare(b.manzana, undefined, { numeric: true }));
+
+    this.cdr.markForCheck();
   }
 
   seleccionarLote(lote: LoteVisual): void {

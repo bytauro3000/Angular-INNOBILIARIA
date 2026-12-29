@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, ReplaySubject } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Observable, catchError, shareReplay, throwError } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { EmpresaPublic, EmpresaResponse, EmpresaRequest } from '../models/empresa.model';
 
@@ -15,7 +15,12 @@ export class EmpresaService {
   obtenerEmpresa(): Observable<EmpresaPublic> {
     if (!this.cache$) {
       this.cache$ = this.http.get<EmpresaPublic>(`${this.API_URL}/api/public/empresa`).pipe(
-        tap(empresa => console.log('Empresa cargada:', empresa.nombreLegal))
+        tap(empresa => console.log('Empresa cargada:', empresa.nombreLegal)),
+        catchError((error) => {
+          this.cache$ = null;
+          return throwError(() => error);
+        }),
+        shareReplay({ bufferSize: 1, refCount: false })
       );
     }
     return this.cache$;

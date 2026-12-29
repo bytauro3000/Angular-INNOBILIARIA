@@ -1,6 +1,12 @@
 @if (loadingBar.visible()) {
   <div class="barra-progreso-carga" aria-hidden="true">
-    <div class="barra-progreso-carga__relleno" [style.width.%]="loadingBar.progress()"></div>
+    <div
+      class="barra-progreso-carga__relleno"
+      [class.barra-progreso-carga__relleno--ivan]="brand === 'ivan'"
+      [class.barra-progreso-carga__relleno--merruic]="brand === 'merruic'"
+      [class.barra-progreso-carga__relleno--vma]="brand === 'vma'"
+      [style.width.%]="loadingBar.progress()">
+    </div>
   </div>
 }
 
