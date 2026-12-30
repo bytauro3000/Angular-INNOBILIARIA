@@ -244,11 +244,77 @@ body.dark-mode.dark-mode .filtros,
 body.dark-mode.dark-mode .ri-filtros-card,
 body.dark-mode.dark-mode .re-filtros-card,
 body.dark-mode.dark-mode .picker-card,
-body.dark-mode.dark-mode .reporte-toolbar,
-body.dark-mode.dark-mode .filtros-header {
+body.dark-mode.dark-mode .reporte-toolbar {
   background-color: var(--surface-2) !important;
   border-color: var(--border) !important;
   box-shadow: var(--shadow-card) !important;
+}
+
+/* Filtros de listados: el campo vive dentro de un contenedor, no al revés */
+body.dark-mode.dark-mode .filtros-header .selector-busqueda,
+body.dark-mode.dark-mode .filtros-header .search-box,
+body.dark-mode.dark-mode .filtros .search-box {
+  background-color: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .selector-busqueda .btn-toggle.active {
+  background: var(--brand-bg) !important;
+  color: var(--brand) !important;
+}
+
+body.dark-mode.dark-mode .search-box input {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .filtro-select,
+body.dark-mode.dark-mode .filtros-header .filtro-input,
+body.dark-mode.dark-mode .busqueda-lote .select-programa,
+body.dark-mode.dark-mode .busqueda-lote .input-lote {
+  background-color: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .filtro-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398A1AC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 15px !important;
+  padding-right: 36px !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .search-box:focus-within,
+body.dark-mode.dark-mode .filtros .search-box:focus-within {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px var(--brand-bg) !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .filtro-select:focus,
+body.dark-mode.dark-mode .filtros-header .filtro-input:focus,
+body.dark-mode.dark-mode .busqueda-lote .select-programa:focus,
+body.dark-mode.dark-mode .busqueda-lote .input-lote:focus {
+  background-color: var(--surface-2) !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px var(--brand-bg) !important;
+  outline: none !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .filtro-input::placeholder,
+body.dark-mode.dark-mode .busqueda-lote .input-lote::placeholder {
+  color: var(--muted) !important;
+}
+
+body.dark-mode.dark-mode .filtros-header .search-box .search-icon,
+body.dark-mode.dark-mode .filtros .search-box .search-icon,
+body.dark-mode.dark-mode .filtros-header .filtro-select {
+  color: var(--muted);
 }
 
 body.dark-mode.dark-mode .modal-card {
@@ -333,23 +399,39 @@ body.dark-mode .subtexto {
 }
 
 /* ── Modo oscuro: formularios ───────────────────────────────── */
-body.dark-mode.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body.dark-mode.dark-mode select,
-body.dark-mode.dark-mode textarea {
+body.dark-mode.dark-mode .form-field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.dark-mode.dark-mode .form-field select,
+body.dark-mode.dark-mode .form-field textarea,
+body.dark-mode.dark-mode .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.dark-mode.dark-mode .form-group select,
+body.dark-mode.dark-mode .form-group textarea,
+body.dark-mode.dark-mode .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.dark-mode.dark-mode .modal-card select,
+body.dark-mode.dark-mode .modal-card textarea {
   background-color: var(--surface-2) !important;
   border-color: var(--border) !important;
   color: var(--text) !important;
 }
 
-body.dark-mode.dark-mode input::placeholder,
-body.dark-mode.dark-mode textarea::placeholder {
+body.dark-mode.dark-mode .form-field input::placeholder,
+body.dark-mode.dark-mode .form-field textarea::placeholder,
+body.dark-mode.dark-mode .form-group input::placeholder,
+body.dark-mode.dark-mode .form-group textarea::placeholder,
+body.dark-mode.dark-mode .modal-card input::placeholder,
+body.dark-mode.dark-mode .modal-card textarea::placeholder {
   color: var(--muted) !important;
   opacity: 0.85;
 }
 
-body.dark-mode.dark-mode input:focus,
-body.dark-mode.dark-mode select:focus,
-body.dark-mode.dark-mode textarea:focus {
+body.dark-mode.dark-mode .form-field input:focus,
+body.dark-mode.dark-mode .form-field select:focus,
+body.dark-mode.dark-mode .form-field textarea:focus,
+body.dark-mode.dark-mode .form-group input:focus,
+body.dark-mode.dark-mode .form-group select:focus,
+body.dark-mode.dark-mode .form-group textarea:focus,
+body.dark-mode.dark-mode .modal-card input:focus,
+body.dark-mode.dark-mode .modal-card select:focus,
+body.dark-mode.dark-mode .modal-card textarea:focus {
   border-color: var(--brand) !important;
   box-shadow: 0 0 0 3px var(--brand-bg) !important;
 }
