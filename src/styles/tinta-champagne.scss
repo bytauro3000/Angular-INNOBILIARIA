@@ -1,0 +1,410 @@
+/* ============================================================
+   Tema "Tinta & Champagne"
+   Capa visual reversible. Para quitar este tema:
+   1) elimina el @import al final de src/styles.scss
+   2) elimina este archivo
+   ============================================================ */
+
+:root {
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg: #F6F3EC;
+  --surface: #FFFFFF;
+  --surface-2: #FBF8F1;
+  --surface-3: #F0E8DA;
+  --surface-hover: #F4EDE1;
+  --text: #1E232B;
+  --text-2: #444A54;
+  --muted: #6F6B63;
+  --border: #E4DCCB;
+  --border-strong: #D6CBBA;
+
+  --brand: #4338CA;
+  --brand-hover: #3730A3;
+  --brand-bg: rgba(67, 56, 202, 0.09);
+  --on-brand: #FFFFFF;
+
+  --gold: #B8863B;
+  --success: #0F766E;
+  --warning: #B45309;
+  --danger: #B42318;
+  --info: #0E7490;
+
+  --table-hover: rgba(67, 56, 202, 0.06);
+  --shadow-card: 0 10px 30px -22px rgba(23, 26, 33, 0.35);
+  --shadow-modal: 0 32px 80px -40px rgba(11, 18, 32, 0.55);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --theme-header-from: #023E8A;
+  --theme-header-to: #0353A4;
+}
+
+body.brand-merruic {
+  --brand: #0F766E;
+  --brand-hover: #115E59;
+  --brand-bg: rgba(15, 118, 110, 0.10);
+}
+
+body.brand-vma {
+  --brand: #C2185B;
+  --brand-hover: #A3154C;
+  --brand-bg: rgba(194, 24, 91, 0.10);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+
+  --bg: #0C1016;
+  --surface: #121821;
+  --surface-2: #18212C;
+  --surface-3: #1E2A37;
+  --surface-hover: #1E2A37;
+  --text: #F2F0EA;
+  --text-2: #C2BFB5;
+  --muted: #98A1AC;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: #2A3747;
+
+  --brand: #8B93FF;
+  --brand-hover: #A5B4FC;
+  --brand-bg: rgba(139, 147, 255, 0.12);
+  --on-brand: #0B1020;
+
+  --gold: #D8B56A;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+  --info: #7DD3FC;
+
+  --table-hover: rgba(139, 147, 255, 0.10);
+  --shadow-card: 0 16px 40px -28px rgba(0, 0, 0, 0.70);
+  --shadow-modal: 0 32px 80px -34px rgba(0, 0, 0, 0.85);
+  --theme-header-from: #162B44;
+  --theme-header-to: #1C3856;
+}
+
+body.dark-mode.brand-merruic {
+  --brand: #2DD4BF;
+  --brand-hover: #5EEAD4;
+  --brand-bg: rgba(45, 212, 191, 0.13);
+  --on-brand: #04201D;
+}
+
+body.dark-mode.brand-vma {
+  --brand: #FF4FB0;
+  --brand-hover: #FF7AC4;
+  --brand-bg: rgba(255, 79, 176, 0.14);
+  --on-brand: #1A0A12;
+}
+
+/* ── Tipografía base ───────────────────────────────────────── */
+html,
+body {
+  font-family: var(--font-ui);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.dark-mode {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3,
+.page-header h1,
+.cxc-titulo,
+.ri-titulo,
+.re-titulo,
+.lv-titulo,
+.reporte-titulo,
+.empresa-nombre,
+.company-name,
+.modal-header h3,
+.doc-titulo,
+.titulo {
+  font-family: var(--font-display) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+
+.table-custom,
+.tabla-custom,
+.tabla-recibos,
+.data-table,
+.ri-tabla,
+.re-tabla,
+.tabla-cxc,
+.tabla-mora,
+.unified-table,
+.tabla-lotes {
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-num,
+.comp-numero,
+.codigo,
+.id-number,
+.col-op {
+  font-family: var(--font-mono) !important;
+  letter-spacing: -0.02em;
+}
+
+/* ── Interacción sobria y consistente ───────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-bg);
+  color: var(--text);
+}
+
+.btn,
+.btn-buscar,
+.btn-actualizar,
+.btn-imprimir,
+.btn-pdf,
+.btn-whatsapp,
+.btn-limpiar {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):active,
+  .btn-buscar:not(:disabled):active,
+  .btn-actualizar:not(:disabled):active,
+  .btn-imprimir:not(:disabled):active,
+  .btn-pdf:not(:disabled):active,
+  .btn-whatsapp:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Modo oscuro: superficies ───────────────────────────────── */
+body.dark-mode.dark-mode app-root > *:not(router-outlet):not(.barra-progreso-carga),
+body.dark-mode.dark-mode .main-content,
+body.dark-mode.dark-mode .content-placeholder,
+body.dark-mode.dark-mode .picker-page {
+  background-color: var(--bg) !important;
+}
+
+body.dark-mode.dark-mode .main-card,
+body.dark-mode.dark-mode .contrato-card,
+body.dark-mode.dark-mode .programa-bloque,
+body.dark-mode.dark-mode .resumen-card,
+body.dark-mode.dark-mode .ri-total-card,
+body.dark-mode.dark-mode .re-total-card,
+body.dark-mode.dark-mode .ri-tabla-section,
+body.dark-mode.dark-mode .re-tabla-wrap,
+body.dark-mode.dark-mode .tabla-wrapper,
+body.dark-mode.dark-mode .ri-tabla-wrap,
+body.dark-mode.dark-mode .unified-table,
+body.dark-mode.dark-mode .table-custom,
+body.dark-mode.dark-mode .tabla-custom,
+body.dark-mode.dark-mode .tabla-recibos,
+body.dark-mode.dark-mode .data-table,
+body.dark-mode.dark-mode .vivienda-card,
+body.dark-mode.dark-mode .modal-card,
+body.dark-mode.dark-mode .estado-cargando,
+body.dark-mode.dark-mode .estado-vacio,
+body.dark-mode.dark-mode .sin-resultados,
+body.dark-mode.dark-mode .empty-state {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+body.dark-mode.dark-mode .filtros,
+body.dark-mode.dark-mode .ri-filtros-card,
+body.dark-mode.dark-mode .re-filtros-card,
+body.dark-mode.dark-mode .picker-card,
+body.dark-mode.dark-mode .reporte-toolbar,
+body.dark-mode.dark-mode .filtros-header {
+  background-color: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+body.dark-mode.dark-mode .modal-card {
+  box-shadow: var(--shadow-modal) !important;
+}
+
+/* ── Modo oscuro: cabeceras de programa ─────────────────────── */
+body.dark-mode.dark-mode .programa-header {
+  background: linear-gradient(135deg, var(--theme-header-from), var(--theme-header-to)) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ── Modo oscuro: tablas ────────────────────────────────────── */
+body.dark-mode.dark-mode table thead tr,
+body.dark-mode.dark-mode table thead {
+  background-color: var(--surface-2) !important;
+}
+
+body.dark-mode.dark-mode table thead th {
+  color: var(--muted) !important;
+  border-color: var(--border) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.dark-mode.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover {
+    background-color: transparent !important;
+  }
+
+  body.dark-mode.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover > td,
+  body.dark-mode.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover > th {
+    background-color: var(--table-hover) !important;
+  }
+}
+
+/* ── Modo oscuro: jerarquía de texto ────────────────────────── */
+body.dark-mode .cxc-titulo,
+body.dark-mode .ri-titulo,
+body.dark-mode .re-titulo,
+body.dark-mode .lv-titulo,
+body.dark-mode .reporte-titulo,
+body.dark-mode .page-header h1,
+body.dark-mode .picker-page .page-header h1,
+body.dark-mode .modal-header h3,
+body.dark-mode .doc-titulo {
+  color: var(--text) !important;
+}
+
+body.dark-mode .empresa-nombre {
+  color: var(--gold) !important;
+}
+
+body.dark-mode .cxc-titulo i,
+body.dark-mode .ri-titulo i,
+body.dark-mode .re-titulo i,
+body.dark-mode .lv-titulo i,
+body.dark-mode .reporte-toolbar .toolbar-left i {
+  color: var(--brand) !important;
+}
+
+body.dark-mode .page-header p,
+body.dark-mode .cxc-subtitulo,
+body.dark-mode .ri-subtitulo,
+body.dark-mode .re-subtitulo,
+body.dark-mode .lv-subtitulo,
+body.dark-mode .picker-page .page-header p,
+body.dark-mode .field-hint,
+body.dark-mode .form-field small,
+body.dark-mode .form-group small,
+body.dark-mode .section-label,
+body.dark-mode .item-label,
+body.dark-mode .card-label,
+body.dark-mode .tc-label,
+body.dark-mode .tc-qty,
+body.dark-mode .reporte-fecha,
+body.dark-mode .reporte-total,
+body.dark-mode .reporte-area,
+body.dark-mode .reporte-footer,
+body.dark-mode .texto-suave,
+body.dark-mode .sub-texto,
+body.dark-mode .subtexto {
+  color: var(--muted) !important;
+}
+
+/* ── Modo oscuro: formularios ───────────────────────────────── */
+body.dark-mode.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.dark-mode.dark-mode select,
+body.dark-mode.dark-mode textarea {
+  background-color: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+body.dark-mode.dark-mode input::placeholder,
+body.dark-mode.dark-mode textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85;
+}
+
+body.dark-mode.dark-mode input:focus,
+body.dark-mode.dark-mode select:focus,
+body.dark-mode.dark-mode textarea:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px var(--brand-bg) !important;
+}
+
+body.dark-mode .form-group label,
+body.dark-mode .form-field label,
+body.dark-mode .re-field label,
+body.dark-mode .ri-field label {
+  color: var(--text-2) !important;
+}
+
+/* ── Modo oscuro: acciones primarias ────────────────────────── */
+body.dark-mode.dark-mode .btn-buscar,
+body.dark-mode.dark-mode .btn-actualizar,
+body.dark-mode.dark-mode .btn-primary {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+
+body.dark-mode.dark-mode .btn-buscar:hover:not(:disabled),
+body.dark-mode.dark-mode .btn-actualizar:hover:not(:disabled),
+body.dark-mode.dark-mode .btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover) !important;
+  border-color: var(--brand-hover) !important;
+}
+
+body.dark-mode.dark-mode .btn-limpiar {
+  background-color: var(--surface-3) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+
+/* ── Modo oscuro: acentos de marca ──────────────────────────── */
+body.dark-mode .page-icon,
+body.dark-mode .picker-page .page-icon {
+  background: linear-gradient(135deg, var(--brand), var(--brand-hover)) !important;
+  box-shadow: 0 6px 18px -8px var(--brand) !important;
+}
+
+body.dark-mode .badge-letras {
+  background: var(--brand-bg) !important;
+  color: var(--brand) !important;
+  border-color: var(--brand-bg) !important;
+}
+
+body.dark-mode .barra-avance {
+  background: rgba(248, 113, 113, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.25) !important;
+}
+
+body.dark-mode .barra-pagado {
+  background: linear-gradient(180deg, #6ee7b7, #34d399) !important;
+}
+
+body.dark-mode .barra-pendiente {
+  background: linear-gradient(180deg, #fda4af, #fb7185) !important;
+}
