@@ -686,11 +686,11 @@ $bg-white:   #ffffff;
     tbody tr {
       border-bottom-color: rgba(255, 255, 255, 0.1);
 
-      &:hover > td { background: rgba(6, 182, 212, 0.08) !important; }
+      &:hover > td { background: var(--table-hover) !important; }
 
       &.fila-critica {
         background: rgba(220, 38, 38, 0.08);
-        &:hover > td { background: rgba(6, 182, 212, 0.08) !important; }
+        &:hover > td { background: var(--table-hover) !important; }
       }
 
       &:last-child { border-bottom: none; }

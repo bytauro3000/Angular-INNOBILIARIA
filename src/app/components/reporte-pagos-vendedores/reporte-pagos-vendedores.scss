@@ -500,7 +500,7 @@ $bg-white:   #ffffff;
       color: #e2e8f0;
       border-bottom-color: rgba(255, 255, 255, 0.06);
     }
-    tbody tr:hover td { background: rgba(6, 182, 212, 0.06); }
+    tbody tr:hover td { background: var(--table-hover) !important; }
 
     .badge-adelanto { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
     .badge-cuota    { background: rgba(34, 197, 94, 0.16);  color: #22c55e; }

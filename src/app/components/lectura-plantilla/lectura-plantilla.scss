@@ -561,3 +561,215 @@ $border-color: #e9ecef;
     }
   }
 }
+
+:host-context(body.dark-mode) {
+  .planilla-container {
+    background: var(--bg);
+
+    .card-header {
+      background: var(--surface);
+      color: var(--text);
+      border-bottom-color: var(--border);
+      box-shadow: none;
+
+      h2 { color: var(--text) !important; }
+
+      .prices-box .badge-price {
+        &.luz {
+          background: rgba(251, 146, 60, 0.14);
+          color: #FDBA74;
+          border-color: rgba(251, 146, 60, 0.3);
+        }
+        &.agua {
+          background: rgba(125, 211, 252, 0.13);
+          color: #7DD3FC;
+          border-color: rgba(125, 211, 252, 0.3);
+        }
+      }
+    }
+
+    .filter-section {
+      background: var(--surface);
+      border-bottom-color: var(--border);
+
+      .form-group {
+        label { color: var(--muted); }
+        input, select {
+          background-color: var(--surface-2);
+          border-color: var(--border);
+          color: var(--text);
+          &::placeholder { color: var(--muted); }
+          &:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--brand-bg);
+            background-color: var(--surface-2);
+          }
+        }
+        select option { background-color: var(--surface-2); color: var(--text); }
+      }
+    }
+
+    .empty-state-box {
+      background: var(--surface);
+      color: var(--text-2);
+      box-shadow: var(--shadow-card);
+
+      i { color: var(--brand); }
+      p { color: var(--text-2); }
+    }
+
+    .table-scroll-area {
+      background: var(--bg);
+
+      .unified-table {
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+
+        .sticky-th {
+          background: linear-gradient(135deg, var(--theme-header-from), var(--theme-header-to));
+          color: #FFFFFF;
+        }
+
+        .sticky-sub {
+          background: var(--surface-2) !important;
+          box-shadow: inset 0 -1px 0 var(--border);
+          color: var(--text-2);
+        }
+
+        th {
+          border-color: var(--border);
+          &.luz-head {
+            background: rgba(251, 146, 60, 0.15);
+            color: #FDBA74;
+            border-bottom-color: #FB923C;
+          }
+          &.agua-head {
+            background: rgba(125, 211, 252, 0.14);
+            color: #7DD3FC;
+            border-bottom-color: #38BDF8;
+          }
+        }
+
+        td {
+          color: var(--text);
+          border-color: var(--border);
+        }
+
+        .bg-light {
+          background-color: var(--surface-2) !important;
+          color: var(--text-2);
+        }
+
+        .name-box strong { color: var(--text); }
+
+        .badge-mz {
+          background: var(--brand-bg);
+          color: var(--brand);
+          border: 1px solid rgba(139, 147, 255, 0.25);
+        }
+
+        .input-cell {
+          color: var(--text);
+          background: transparent;
+          border: 1px solid transparent;
+          border-radius: 6px;
+          &:focus {
+            background-color: var(--brand-bg);
+            border-color: var(--brand);
+            outline: none;
+          }
+        }
+
+        .state-disabled {
+          background-color: var(--surface-3) !important;
+          opacity: 0.55;
+        }
+        .state-pending {
+          background-color: rgba(251, 191, 36, 0.10) !important;
+          border-left-color: var(--warning);
+        }
+        .state-ready {
+          background-color: rgba(74, 222, 128, 0.09) !important;
+          border-left-color: var(--success);
+        }
+      }
+    }
+
+    .footer-actions {
+      background: var(--surface);
+      border-top-color: var(--border);
+      box-shadow: none;
+
+      .db-info {
+        color: var(--muted);
+        i { color: var(--brand); }
+      }
+
+      .btn-save {
+        background: var(--success);
+        color: #0C1016;
+        box-shadow: none;
+        &:hover:not(:disabled) { filter: brightness(1.08); box-shadow: none; }
+        &:disabled { background: var(--surface-3); color: var(--muted); }
+      }
+    }
+
+    .floating-search-btn {
+      background: var(--brand);
+      color: var(--on-brand);
+      box-shadow: 0 8px 24px -10px var(--brand);
+      &:hover { background: var(--brand-hover); }
+    }
+
+    .mobile-search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-modal);
+
+      .search-panel-content .form-group {
+        label { color: var(--muted); }
+        input {
+          background-color: var(--surface-2);
+          border-color: var(--border);
+          color: var(--text);
+          &::placeholder { color: var(--muted); }
+          &:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--brand-bg);
+            background-color: var(--surface-2);
+          }
+        }
+      }
+    }
+
+    @media (max-width: 992px) {
+      .mobile-cards-container .vivienda-card {
+        background: var(--surface);
+        border-color: var(--border);
+        box-shadow: var(--shadow-card);
+
+        .card-top {
+          background: linear-gradient(135deg, var(--theme-header-from), var(--theme-header-to));
+          .badge-mz { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+        }
+
+        .service-block {
+          border-bottom-color: var(--border);
+          &.state-disabled { opacity: 0.55; }
+          .block-label { color: var(--info); }
+
+          .data-row .data-col {
+            label { color: var(--muted); }
+            span, strong { color: var(--text); }
+            .input-card {
+              background: var(--surface-2);
+              border-color: var(--border);
+              color: var(--text);
+              &:focus { border-color: var(--brand); outline: none; }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -501,3 +501,141 @@ $light-bg:    #f5f7fa;
   display: flex;
   justify-content: flex-end;
 }
+
+:host-context(body.dark-mode) {
+  .inscripcion-listar-container {
+    h2 {
+      color: var(--text) !important;
+      i { color: var(--brand) !important; }
+    }
+  }
+
+  .filtros-header {
+    .search-box {
+      background-color: var(--surface-2) !important;
+      border-color: var(--border) !important;
+
+      input {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        color: var(--text) !important;
+        &::placeholder { color: var(--muted) !important; }
+      }
+
+      .search-icon { color: var(--muted) !important; }
+      .btn-clear-inline { color: var(--muted) !important; }
+    }
+  }
+
+  .chip {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-2);
+
+    &:hover { border-color: var(--brand); color: var(--brand); }
+    &.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  }
+
+  .tabla-wrapper {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .table-custom {
+    thead tr { background: var(--surface-2) !important; }
+    th { color: var(--muted) !important; }
+
+    tbody tr {
+      border-bottom-color: var(--border);
+      td {
+        background: var(--surface) !important;
+        color: var(--text) !important;
+        border-bottom-color: var(--border);
+      }
+
+      &.fila-completo td { background: rgba(74, 222, 128, 0.07) !important; }
+      &:hover td { background: var(--table-hover) !important; }
+    }
+  }
+
+  .id-number { color: var(--brand) !important; }
+  .icon-apagado { color: var(--muted) !important; }
+
+  .estado-badge {
+    &.badge-completo { background: rgba(74, 222, 128, 0.14); color: var(--success); i { color: var(--success); } }
+    &.badge-parcial { background: rgba(251, 191, 36, 0.14); color: var(--warning); i { color: var(--warning); } }
+    &.badge-ninguno { background: var(--surface-3); color: var(--muted); i { color: var(--muted); } }
+  }
+
+  .btn-action {
+    &.btn-inscribir {
+      color: var(--info) !important;
+      border-color: var(--info) !important;
+      &:hover:not(:disabled) { background: var(--info) !important; color: #0C1016 !important; }
+      &:disabled { color: var(--success) !important; border-color: var(--success) !important; background: rgba(74, 222, 128, 0.08) !important; }
+    }
+    &.btn-delete {
+      color: var(--danger) !important;
+      border-color: var(--danger) !important;
+      &:hover { background: var(--danger) !important; color: #0C1016 !important; }
+    }
+  }
+
+  .loading-dots span { background: var(--brand); }
+  .loading-text { color: var(--muted); }
+  .empty-state {
+    color: var(--muted);
+    .empty-title { color: var(--text-2); }
+    .empty-subtitle { color: var(--muted); }
+  }
+
+  .paginacion-controles {
+    .btn-paginacion {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text-2);
+      box-shadow: none;
+      &:hover:not(:disabled) { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+      &.active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+    }
+    .ellipsis-spacer { color: var(--muted); }
+  }
+
+  .adelanto-dot { border-color: var(--surface); }
+
+  .selector-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-modal);
+  }
+  .selector-header {
+    h6 { color: var(--text); }
+    .btn-close-custom { color: var(--muted); &:hover { color: var(--text); } }
+  }
+  .selector-subtitle { color: var(--muted); }
+  .selector-btn {
+    background: var(--surface-2);
+    border-color: var(--border);
+    .selector-texto {
+      strong { color: var(--text); }
+      small { color: var(--muted); }
+    }
+    .bi-arrow-right-circle { color: var(--muted); }
+  }
+  .selector-btn-luz {
+    border-color: rgba(251, 191, 36, 0.25);
+    background: rgba(251, 191, 36, 0.08);
+    &:hover { background: rgba(251, 191, 36, 0.14); border-color: var(--warning); }
+  }
+  .selector-btn-agua {
+    border-color: rgba(125, 211, 252, 0.25);
+    background: rgba(125, 211, 252, 0.08);
+    &:hover { background: rgba(125, 211, 252, 0.14); border-color: var(--info); }
+  }
+  .selector-btn-nuevo {
+    border-color: rgba(74, 222, 128, 0.25);
+    background: rgba(74, 222, 128, 0.08);
+    &:hover { background: rgba(74, 222, 128, 0.14); border-color: var(--success); }
+  }
+}

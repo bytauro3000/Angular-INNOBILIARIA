@@ -57,10 +57,13 @@ $border-color: #e9ecef;
 
       .filtro-select {
         width: 100%;
-        padding: 7px 12px;
+        height: 44px;
+        box-sizing: border-box;
+        padding: 0 36px 0 12px;
         border: 1px solid $border-color;
         border-radius: 10px;
         font-size: 0.95rem;
+        line-height: 1.2;
         background-color: #f9fafc;
         color: $text-dark;
         transition: all 0.2s;
@@ -84,10 +87,13 @@ $border-color: #e9ecef;
 
       .filtro-input {
         width: 100%;
-        padding: 10px 12px;
+        height: 44px;
+        box-sizing: border-box;
+        padding: 0 12px;
         border: 1px solid $border-color;
         border-radius: 10px;
         font-size: 0.95rem;
+        line-height: 1.2;
         background-color: #f9fafc;
         color: $text-dark;
         transition: all 0.2s;

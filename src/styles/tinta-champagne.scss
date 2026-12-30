@@ -210,7 +210,11 @@ textarea {
 body.dark-mode.dark-mode app-root > *:not(router-outlet):not(.barra-progreso-carga),
 body.dark-mode.dark-mode .main-content,
 body.dark-mode.dark-mode .content-placeholder,
-body.dark-mode.dark-mode .picker-page {
+body.dark-mode.dark-mode .picker-page,
+body.dark-mode.dark-mode app-inscripcion-listar,
+body.dark-mode.dark-mode app-pago-inscripcion-listar,
+body.dark-mode.dark-mode app-lectura-plantilla,
+body.dark-mode.dark-mode app-recibos-listar {
   background-color: var(--bg) !important;
 }
 

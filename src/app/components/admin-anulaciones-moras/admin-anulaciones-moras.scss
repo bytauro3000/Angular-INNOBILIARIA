@@ -692,7 +692,7 @@ $accent-light: color.adjust($accent, $lightness: 35%);
       tbody tr {
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         td { color: rgba(255, 255, 255, 0.7); }
-        &:hover td { background: rgba(201, 149, 46, 0.08); }
+        &:hover td { background: var(--table-hover) !important; }
         td.monto { color: #e2b859; }
         td.motivo { color: rgba(255, 255, 255, 0.5); }
         &.anulado { background: rgba(239, 68, 68, 0.04); td { background: transparent; } }

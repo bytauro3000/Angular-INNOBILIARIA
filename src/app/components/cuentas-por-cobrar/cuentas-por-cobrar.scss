@@ -535,7 +535,7 @@ $bg-white:   #ffffff;
       border-top-color: rgba(255, 255, 255, 0.06);
     }
 
-    tbody tr:hover > td { background-color: rgba(6, 182, 212, 0.08) !important; }
+    tbody tr:hover > td { background-color: var(--table-hover) !important; }
 
     .td-num { color: #64748b; }
     .td-importe { color: #e2e8f0; }

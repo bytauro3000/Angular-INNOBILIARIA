@@ -522,7 +522,7 @@ $border:    #e2e8f0;
     // Filas pares — tinte azul muy sutil
     .fila-par td { background: rgba(15, 31, 54, 0.6); }
 
-    tbody tr:hover td { background: rgba(6, 182, 212, 0.08); }
+    tbody tr:hover td { background: var(--table-hover) !important; }
 
     // Pie de subtotales
     tfoot { border-top-color: rgba(99, 179, 237, 0.2); }

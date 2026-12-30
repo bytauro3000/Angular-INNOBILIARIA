@@ -256,3 +256,89 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+:host-context(body.dark-mode) {
+  background-color: var(--bg);
+
+  .container {
+    color: var(--text);
+
+    h2 {
+      color: var(--text) !important;
+      border-left-color: var(--brand);
+    }
+
+    .filtros {
+      background: var(--surface-2);
+      border-color: var(--border);
+      box-shadow: var(--shadow-card);
+
+      .form-group {
+        label { color: var(--muted); }
+        select, input {
+          background-color: var(--surface);
+          border-color: var(--border);
+          color: var(--text);
+          &:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--brand-bg);
+            background-color: var(--surface);
+          }
+        }
+        select option { background-color: var(--surface); color: var(--text); }
+      }
+
+      button {
+        background-color: var(--brand);
+        color: var(--on-brand);
+        box-shadow: none;
+        &:hover:not(:disabled) { background-color: var(--brand-hover); box-shadow: none; }
+        &:disabled { background-color: var(--surface-3); color: var(--muted); }
+      }
+    }
+
+    .cargando {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-card);
+      &::after { border-color: var(--brand); border-top-color: transparent; }
+    }
+
+    .sin-resultados {
+      background: var(--surface);
+      color: var(--muted);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tabla-recibos {
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+
+      thead tr {
+        background: linear-gradient(135deg, var(--theme-header-from), var(--theme-header-to));
+      }
+
+      th { color: #FFFFFF !important; }
+
+      tbody tr {
+        &:hover td { background-color: var(--table-hover) !important; }
+      }
+
+      td {
+        background-color: var(--surface) !important;
+        color: var(--text) !important;
+        border-bottom-color: var(--border) !important;
+      }
+
+      .estado-pendiente { color: var(--warning); background-color: rgba(251, 191, 36, 0.15); }
+      .estado-pagado    { color: var(--success); background-color: rgba(74, 222, 128, 0.13); }
+      .estado-vencido   { color: var(--danger);  background-color: rgba(251, 113, 133, 0.13); }
+
+      .btn-pdf {
+        color: var(--danger);
+        &:hover:not(:disabled) { color: var(--danger); }
+      }
+    }
+  }
+}
