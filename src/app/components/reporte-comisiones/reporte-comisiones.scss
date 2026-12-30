@@ -332,4 +332,22 @@ $bg-white:   #ffffff;
     }
     .toggle-hint { color: #94a3b8; }
   }
+
+  .btn-descargar {
+    border: 1px solid transparent;
+    background: var(--brand);
+    color: var(--on-brand);
+
+    &:hover:not(:disabled) {
+      background: var(--brand-hover);
+      box-shadow: 0 4px 12px -4px var(--brand);
+    }
+
+    &:disabled {
+      background: var(--surface-3);
+      border-color: var(--border);
+      color: var(--muted);
+      opacity: 1;
+    }
+  }
 }

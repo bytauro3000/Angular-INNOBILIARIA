@@ -302,3 +302,166 @@ $border-color: #e9ecef;
     }
   }
 }
+
+:host-context(body.dark-mode) {
+  .lotes-vendidos-container {
+    .page-header {
+      h2 {
+        color: var(--text) !important;
+        i { color: var(--brand) !important; }
+      }
+      .page-subtitle { color: var(--muted) !important; }
+    }
+
+    .filtro-vendedor {
+      .select-input-wrapper {
+        background: var(--surface-2) !important;
+        border-color: var(--border) !important;
+
+        .bi-search { color: var(--muted) !important; }
+        .vendedor-input {
+          color: var(--text) !important;
+          &::placeholder { color: var(--muted) !important; }
+        }
+        .btn-limpiar { color: var(--danger) !important; }
+        &:focus-within {
+          border-color: var(--brand) !important;
+          box-shadow: 0 0 0 3px var(--brand-bg) !important;
+        }
+      }
+
+      .custom-select-list {
+        background: var(--surface) !important;
+        border-color: var(--border) !important;
+        box-shadow: var(--shadow-modal) !important;
+
+        li:hover { background: var(--brand-bg) !important; }
+        .vendedor-nombre { color: var(--text) !important; }
+        .vendedor-dni { color: var(--muted) !important; }
+        .no-data { color: var(--muted) !important; }
+      }
+
+      .filtro-info {
+        color: var(--muted) !important;
+        strong { color: var(--brand) !important; }
+      }
+    }
+
+    .estado-carga {
+      color: var(--muted);
+      .spinner-border { color: var(--brand) !important; }
+    }
+
+    .alerta-error {
+      background: rgba(251, 113, 133, 0.10);
+      border-color: rgba(251, 113, 133, 0.25);
+      color: #FDA4AF;
+    }
+
+    .estado-vacio { color: var(--muted); }
+
+    .programa-card {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+      box-shadow: var(--shadow-card) !important;
+
+      .programa-header {
+        background: linear-gradient(135deg, var(--theme-header-from), var(--theme-header-to)) !important;
+        border-bottom-color: var(--border) !important;
+
+        h3 {
+          color: #FFFFFF !important;
+          i { color: var(--gold) !important; }
+        }
+
+        .programa-stats {
+          .badge-lotes {
+            background: rgba(125, 211, 252, 0.15);
+            color: #7DD3FC;
+            border: 1px solid rgba(125, 211, 252, 0.25);
+          }
+          .badge-total {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+          }
+        }
+      }
+
+      .tabla-wrapper {
+        background: var(--surface) !important;
+      }
+
+      .tabla-lotes {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--text);
+        --bs-table-border-color: var(--border);
+        --bs-table-hover-bg: transparent;
+        --bs-table-hover-color: var(--text);
+        background-color: transparent !important;
+        color: var(--text) !important;
+        margin: 0;
+
+        thead th {
+          background: var(--surface-2) !important;
+          color: var(--muted) !important;
+          border-bottom-color: var(--border) !important;
+        }
+
+        tbody td {
+          background-color: transparent !important;
+          color: var(--text) !important;
+          border-bottom-color: var(--border) !important;
+        }
+
+        tbody tr {
+          background-color: transparent !important;
+          &:hover {
+            background-color: transparent !important;
+            > td { background-color: var(--table-hover) !important; }
+          }
+        }
+
+        .badge-estado {
+          &.estado-activo {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+          }
+          &.estado-mora {
+            background: rgba(251, 191, 36, 0.16);
+            color: var(--warning);
+          }
+          &.estado-cancelado {
+            background: rgba(125, 211, 252, 0.15);
+            color: var(--info);
+          }
+          &.estado-transferido {
+            background: rgba(251, 146, 60, 0.15);
+            color: #FDBA74;
+          }
+        }
+
+        .btn-outline-primary {
+          color: var(--brand) !important;
+          border-color: var(--brand) !important;
+          background: transparent !important;
+          &:hover {
+            background: var(--brand) !important;
+            border-color: var(--brand) !important;
+            color: var(--on-brand) !important;
+          }
+        }
+      }
+    }
+
+    .totales-card {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+      box-shadow: var(--shadow-card) !important;
+
+      .totales-label { color: var(--muted) !important; }
+      .totales-valor { color: var(--text) !important; }
+      .total-destacado { color: var(--success) !important; }
+    }
+  }
+}
