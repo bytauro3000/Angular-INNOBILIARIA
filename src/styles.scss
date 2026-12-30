@@ -323,7 +323,7 @@ body.dark-mode .tabla-custom {
   thead tr { background: #1a2430 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
   th { color: #94a3b8 !important; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; }
   td { color: #e2e8f0 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
-  tbody tr:hover td { background-color: rgba(201,149,46,0.08) !important; }
+  tbody tr:hover td { background-color: rgba(6,182,212,0.08) !important; }
   .id-number { color: #e2b859; }
   .multi-item-container div:not(:last-child) { border-bottom-color: rgba(255,255,255,0.06); }
   .no-data { color: #64748b; }
@@ -336,7 +336,7 @@ body.dark-mode .tabla-recibos {
   thead tr { background: #1a2430 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
   th { color: #94a3b8 !important; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; }
   td { color: #e2e8f0 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; background: transparent; }
-  tbody tr:hover td { background-color: rgba(201,149,46,0.08) !important; }
+  tbody tr:hover td { background-color: rgba(6,182,212,0.08) !important; }
   .estado-pendiente { background: rgba(251,191,36,0.15); color: #fbbf24; }
   .estado-pagado    { background: rgba(52,211,153,0.15); color: #34d399; }
   .estado-vencido   { background: rgba(248,113,113,0.15); color: #f87171; }
@@ -845,7 +845,7 @@ body.dark-mode .unified-table {
   thead tr { background: #1a2430 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
   th { color: #94a3b8 !important; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; }
   td { color: #e2e8f0 !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
-  tbody tr:hover td { background-color: rgba(201,149,46,0.08) !important; }
+  tbody tr:hover td { background-color: rgba(6,182,212,0.08) !important; }
   td.bg-light { background: #252932 !important; color: #cbd5e1; }
   .name-box strong { color: #e2e8f0; }
   .badge-mz { background: #252932; color: #94a3b8; }
@@ -958,6 +958,18 @@ body.dark-mode .floating-search-btn {
     &::before {
       color: #e2b859 !important;
     }
+  }
+}
+
+/* Hover uniforme de filas de tablas en modo oscuro */
+@media (hover: hover) {
+  body.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover {
+    background-color: transparent !important;
+  }
+
+  body.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover > td,
+  body.dark-mode.dark-mode.dark-mode.dark-mode table tbody tr:hover > th {
+    background-color: rgba(6, 182, 212, 0.08) !important;
   }
 }
 
